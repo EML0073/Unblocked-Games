@@ -146,7 +146,7 @@
     async function loadRawHtmlIntoFrame(frame, url) {
       // Unity builds need a real HTTP origin: loading their HTML as a Blob
       // can give Unity's cross-origin asset requests an opaque/null origin.
-      const unityDirectMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|clredvsbluewar\.html)$/i);
+      const unityDirectMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|clredvsbluewar\.html|bus-sim\.html|clRedBall4\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html)$/i);
       if (unityDirectMatch) {
         const directUrl = 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + unityDirectMatch[3] + '/' + unityDirectMatch[4];
         frame.dataset.loadingFailed = 'false';
