@@ -160,7 +160,7 @@
           const match = githubRaw || raw;
           const owner=match[1], repo=match[2], branch=match[3], file=match[4];
           const canonicalRaw='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+file;
-          return ['https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://raw.githack.com/'+owner+'/'+repo+'/'+branch+'/'+file,canonicalRaw];
+          return [canonicalRaw,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://raw.githack.com/'+owner+'/'+repo+'/'+branch+'/'+file];
         }
         return [source];
       }
