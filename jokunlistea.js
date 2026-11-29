@@ -3002,7 +3002,7 @@ const gamesList = [
   },
               {
     "id": 374,
-    "row": "Horror",
+    "row": "Terror",
     "title": "Fears to Fathom",
     "addedAt": "2026-11-28",
     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1671340/capsule_616x353.jpg?t=1794511343",
