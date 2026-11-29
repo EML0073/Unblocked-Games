@@ -144,6 +144,11 @@
     }
 
     async function loadRawHtmlIntoFrame(frame, url) {
+      // Cross-origin game documents need their real origin for relative assets,
+      // localStorage, module imports and postMessage. Keep the sandbox, but grant
+      // same-origin only to direct external documents (never to fetched Blob HTML).
+      const restrictedGameSandbox = 'allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation';
+      const directGameSandbox = restrictedGameSandbox + ' allow-same-origin';
       // Unity builds need a real HTTP origin: loading their HTML as a Blob
       // can give Unity's cross-origin asset requests an opaque/null origin.
       const unityDirectMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|clredvsbluewar\.html|bus-sim\.html|clRedBall4\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html)$/i);
@@ -159,11 +164,26 @@
         const directUrl = unityDirectMatch[4].toLowerCase() === 'clforknsausage.html'
           ? 'https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/fork-n-sausage/index.html'
           : 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + gameCommit + '/' + unityDirectMatch[4];
+        frame.setAttribute('sandbox', directGameSandbox);
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directUrl;
         frame.src = directUrl;
         return;
       }
+
+      // Serve GitHub-hosted standalone HTML games as real pages through raw.githack.
+      // This fixes games such as Bob the Robber and Madness Project Nexus that
+      // depend on relative resources or browser APIs and fail inside blob:null.
+      const rawHtmlMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+\.html?)(?:[?#].*)?$/i);
+      if (rawHtmlMatch) {
+        const directUrl = 'https://raw.githack.com/' + rawHtmlMatch[1] + '/' + rawHtmlMatch[2] + '/' + rawHtmlMatch[3] + '/' + rawHtmlMatch[4];
+        frame.setAttribute('sandbox', directGameSandbox);
+        frame.dataset.loadingFailed = 'false';
+        frame.dataset.sourceUrl = directUrl;
+        frame.src = directUrl;
+        return;
+      }
+
       // Convertir el HTML descargado en un documento real para el iframe.
       function sourceCandidates(source) {
         const cdn = source.match(/^https:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/gh\/([^/]+)\/([^@/]+)@([^/]+)\/(.+)$/);
@@ -190,6 +210,7 @@
       const gistSource = String(url).match(/^https:\/\/gist\.githubusercontent\.com\/([^/]+)\/([a-f0-9]+)\/raw\/([^/]+)\/([^/?#]+)$/i);
       if (gistSource) {
         const directGistUrl = 'https://gistcdn.githack.com/' + gistSource[1] + '/' + gistSource[2] + '/raw/' + gistSource[3] + '/' + gistSource[4];
+        frame.setAttribute('sandbox', directGameSandbox);
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directGistUrl;
         frame.src = directGistUrl;
@@ -250,7 +271,9 @@
           }
           const blob=new Blob([documentHtml],{type:'text/html;charset=utf-8'});
           const blobUrl=URL.createObjectURL(blob);
-          // Mantener el sandbox sin same-origin para aislar el contenido externo.
+          // Fetched Blob documents are not trusted to share the site's origin.
+          // Restore the opaque-origin sandbox for this fallback path.
+          frame.setAttribute('sandbox', restrictedGameSandbox);
           frame.dataset.loadingFailed = 'false';
           frame.src=blobUrl;
           frame.dataset.blobUrl=blobUrl;
