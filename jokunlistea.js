@@ -3018,10 +3018,10 @@ const gamesList = [
   },
        {
     "id": 376,
-    "row": "Simulación",
-    "title": "Truck Simulator",
-    "addedAt": "2026-11-28",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQJ_aKN0heI8IGF0_E9b7MDPGLADL8mG3A35LNblOXpYw&s=10",
+    "row": "Carreras",
+    "title": "Rocket League",
+    "addedAt": "2026-11-29",
+    "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rocket_League_coverart.jpg/250px-Rocket_League_coverart.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/truck-sim.html"
   },
 ];
