@@ -3024,6 +3024,14 @@ const gamesList = [
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rocket_League_coverart.jpg/250px-Rocket_League_coverart.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/rocket-league.html"
   },
+         {
+    "id": 377,
+    "row": "Simulación",
+    "title": "Truck Simulator",
+    "addedAt": "2026-11-29",
+    "image": "https://play-lh.googleusercontent.com/N9zeMwpwv5JMzLc1QnLneKAjRScC-slCE_MIr69xh2EQtAemcZ3X6Im9reS9Y4V5lMNnXANw71zloUQateV1bw",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/truck-sim.html"
+  },
 ];
 
 window.gamesList = gamesList;
