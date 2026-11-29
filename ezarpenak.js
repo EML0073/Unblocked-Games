@@ -77,7 +77,9 @@
       body[data-ug-theme="light"] .ug-feedback-form .ug-feedback-help{color:#626875}
       body[data-ug-theme="light"] #ug-feedback-status{color:#b42318}
       #ug-feedback-close{width:34px;height:34px;border:1px solid #555;border-radius:50%;background:#303030;color:inherit;font-size:20px;cursor:pointer}
-      #ug-feedback-open{position:relative!important;margin-top:8px!important}
+      #ug-feedback-open{position:relative!important;margin-top:22px!important}
+      #ug-feedback-open::before{content:"";position:absolute;left:0;right:0;top:-12px;height:1px;background:#555}
+      body[data-ug-theme="light"] #ug-feedback-open::before{background:#d5d9e0}
       @media(max-width:440px){.ug-feedback-tabs button{font-size:11px;padding:8px 3px}#ug-feedback-modal{padding:15px}}
       @media(max-width:520px){#ug-settings-trigger{top:10px!important;right:10px!important}#ug-settings-panel{top:62px!important;right:10px!important}}
     `;
