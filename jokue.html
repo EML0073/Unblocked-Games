@@ -144,6 +144,16 @@
     }
 
     async function loadRawHtmlIntoFrame(frame, url) {
+      // Unity builds need a real HTTP origin: loading their HTML as a Blob
+      // can give Unity's cross-origin asset requests an opaque/null origin.
+      const unityDirectMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|clredvsbluewar\.html)$/i);
+      if (unityDirectMatch) {
+        const directUrl = 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + unityDirectMatch[3] + '/' + unityDirectMatch[4];
+        frame.dataset.loadingFailed = 'false';
+        frame.dataset.sourceUrl = directUrl;
+        frame.src = directUrl;
+        return;
+      }
       // Convertir el HTML descargado en un documento real para el iframe.
       function sourceCandidates(source) {
         const cdn = source.match(/^https:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/gh\/([^/]+)\/([^@/]+)@([^/]+)\/(.+)$/);
