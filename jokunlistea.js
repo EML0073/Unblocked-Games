@@ -3022,7 +3022,7 @@ const gamesList = [
     "title": "Rocket League",
     "addedAt": "2026-11-29",
     "image": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e0/Rocket_League_coverart.jpg/250px-Rocket_League_coverart.jpg?utm_source=es.wikipedia.org&utm_campaign=parser&utm_content=thumbnail",
-    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/truck-sim.html"
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/rocket-league.html"
   },
 ];
 
