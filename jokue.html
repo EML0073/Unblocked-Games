@@ -210,10 +210,24 @@
           // Cargar esa URL directamente en el iframe muestra el código fuente.
           // Tras validar que la respuesta es HTML, crear un Blob text/html y
           // conservar la URL base original para resolver rutas relativas.
-          const base='<base href="'+new URL('.',baseUrl).href.replace(/"/g,'&quot;')+'">';
-          const documentHtml=/<head(?:\s[^>]*)?>/i.test(html)
-            ? html.replace(/<head(?:\s[^>]*)?>/i,match=>match+base)
-            : '<!doctype html><html><head>'+base+'</head><body>'+html+'</body></html>';
+          // Keep an HTML game's own <base href> when it has one. Prepending
+          // another base tag makes the first one win and silently redirects every
+          // relative Unity asset request to the repository's raw HTML directory.
+          let documentHtml = html;
+          const baseMatch = documentHtml.match(/<base\b[^>]*>/i);
+          if (baseMatch) {
+            const hrefMatch = baseMatch[0].match(/\bhref\s*=\s*(["'])(.*?)\1/i);
+            if (hrefMatch) {
+              const resolvedHref = new URL(hrefMatch[2], new URL('.', baseUrl)).href;
+              const normalizedBase = baseMatch[0].replace(hrefMatch[0], 'href="'+resolvedHref.replace(/"/g,'&quot;')+'"');
+              documentHtml = documentHtml.replace(baseMatch[0], normalizedBase);
+            }
+          } else {
+            const base = '<base href="'+new URL('.',baseUrl).href.replace(/"/g,'&quot;')+'">';
+            documentHtml = /<head(?:\s[^>]*)?>/i.test(documentHtml)
+              ? documentHtml.replace(/<head(?:\s[^>]*)?>/i, match => match + base)
+              : '<!doctype html><html><head>'+base+'</head><body>'+documentHtml+'</body></html>';
+          }
           const blob=new Blob([documentHtml],{type:'text/html;charset=utf-8'});
           const blobUrl=URL.createObjectURL(blob);
           // Mantener el sandbox sin same-origin para aislar el contenido externo.
