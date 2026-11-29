@@ -154,7 +154,11 @@
           'clforknsausage.html': '779932545a3ae9f633778bd47dc561c9c295b20f'
         };
         const gameCommit = pinnedGameCommits[unityDirectMatch[4]] || unityDirectMatch[3];
-        const directUrl = 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + gameCommit + '/' + unityDirectMatch[4];
+        // Fork N Sausage is served from its original CDN folder so its Brotli assets
+        // and Unity loader keep the same origin/base path as the upstream release.
+        const directUrl = unityDirectMatch[4].toLowerCase() === 'clforknsausage.html'
+          ? 'https://cdn.jsdelivr.net/gh/bubbls/youtube-playables@main/fork-n-sausage/index.html'
+          : 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + gameCommit + '/' + unityDirectMatch[4];
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directUrl;
         frame.src = directUrl;
