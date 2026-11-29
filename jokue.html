@@ -148,7 +148,13 @@
       // can give Unity's cross-origin asset requests an opaque/null origin.
       const unityDirectMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|clredvsbluewar\.html|bus-sim\.html|clRedBall4\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html)$/i);
       if (unityDirectMatch) {
-        const directUrl = 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + unityDirectMatch[3] + '/' + unityDirectMatch[4] + '?v=20261129-2';
+        const pinnedGameCommits = {
+          'bus-sim.html': '6c7d3a2ea9d42ff5a9e01684667420a9a0d2e7de',
+          'clbrawlsimulator3d.html': 'd80790897298fd254d200a4af3080a484fe0dadf',
+          'clforknsausage.html': '779932545a3ae9f633778bd47dc561c9c295b20f'
+        };
+        const gameCommit = pinnedGameCommits[unityDirectMatch[4]] || unityDirectMatch[3];
+        const directUrl = 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + gameCommit + '/' + unityDirectMatch[4];
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directUrl;
         frame.src = directUrl;
