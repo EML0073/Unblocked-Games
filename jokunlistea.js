@@ -3032,6 +3032,78 @@ const gamesList = [
     "image": "https://play-lh.googleusercontent.com/N9zeMwpwv5JMzLc1QnLneKAjRScC-slCE_MIr69xh2EQtAemcZ3X6Im9reS9Y4V5lMNnXANw71zloUQateV1bw",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/truck-sim.html"
   },
+  {
+    "id": 378,
+    "row": "Simulación",
+    "title": "Bus Simulator",
+    "addedAt": "2026-11-29",
+    "image": "https://media.plix.gg/flash/game-thumbs/city-bus-simulator-3d/960.webp?v=1780669678523",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/bus-sim.html"
+  },
+  {
+    "id": 379,
+    "row": "Arcade",
+    "title": "Red Ball 4",
+    "addedAt": "2026-11-29",
+    "image": "https://img1.wsimg.com/isteam/ip/b85f9e9d-bf01-4b3b-bb3c-13a8d339a76e/A1ndzQcRHeL.png",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clRedBall4.html"
+  },
+  {
+    "id": 380,
+    "row": "Action",
+    "title": "Brawl Simulator 3D",
+    "addedAt": "2026-11-29",
+    "image": "https://geometry-games.io/data/image/game/brawl-simulator-3d/brawl-simulator-3d.png",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clbrawlsimulator3d.html"
+  },
+  {
+    "id": 381,
+    "row": "Arcade",
+    "title": "Fork N Sausage",
+    "addedAt": "2026-11-29",
+    "image": "https://imgs.crazygames.com/fork-n-sausage_1x1/20240517041858/fork-n-sausage_1x1-cover?format=auto&metadata=none&quality=70",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clforknsausage.html"
+  },
+  {
+    "id": 382,
+    "row": "Horror",
+    "title": "Scary Teacher 3D",
+    "addedAt": "2026-11-29",
+    "image": "https://granny1.io/data/image/ScaryTeacher3D.png",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clscaryteacher3d.html"
+  },
+  {
+    "id": 383,
+    "row": "Survival",
+    "title": "Forest Survival",
+    "addedAt": "2026-11-29",
+    "image": "https://forestsurvival.org/og-image.png",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/forest-survival.html"
+  },
+  {
+    "id": 384,
+    "row": "Arcade",
+    "title": "Planet Destroyer",
+    "addedAt": "2026-11-29",
+    "image": "https://img.gamemonetize.com/xut0e0q2jidcwslvw7yzdogp1b8ka31t/512x384.jpg",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/planet-destroyer.html"
+  },
+  {
+    "id": 385,
+    "row": "Puzzle",
+    "title": "Search For The Needle",
+    "addedAt": "2026-11-29",
+    "image": "https://find-the-needle-game.wiki/images/covers/codes-sfn-cover.webp",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/search-for-the-needle.html"
+  },
+  {
+    "id": 386,
+    "row": "Action",
+    "title": "Red vs Blue War",
+    "addedAt": "2026-11-29",
+    "image": "https://static.playgama.com/p-img/ph/reds-vs-blues-war/big_preview/0c5b30d20203474dac0d0bc0a335ae5d?width=1200",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clredvsbluewar.html"
+  }
 ];
 
 window.gamesList = gamesList;
