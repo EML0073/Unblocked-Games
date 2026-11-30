@@ -40,6 +40,9 @@
     .btn-maximize:hover { background-color: #c40812; }
     .btn-new-tab { background: #303030; color: #eeeeee; border: 1px solid #555555; padding: 10px 14px; font-size: 14px; border-radius: 3px; cursor: pointer; }
     .btn-new-tab:hover { background: #414141; }
+    .btn-download-html { background: #202b20; color: #e8f5e8; border: 1px solid #456345; padding: 10px 14px; font-size: 14px; border-radius: 3px; cursor: pointer; }
+    .btn-download-html:hover { background: #2b3d2b; }
+    .btn-download-html:disabled { opacity: .6; cursor: wait; }
     .iframe-wrapper { position: relative; width: 100%; aspect-ratio: 16 / 9; background-color: #000000; border: 1px solid #333333; border-radius: 4px; overflow: hidden; }
     .game-loading { position: absolute; inset: 0; z-index: 2; display: flex; align-items: center; justify-content: center; padding: 24px; color: #cccccc; background: #080808; text-align: center; font-size: 15px; }
     .game-loading[hidden] { display: none; }
@@ -106,6 +109,7 @@
       <div class="game-actions">
         <button class="btn-report" type="button" onclick="openReport()">Report a problem</button>
         <button class="btn-new-tab" type="button" onclick="openGameInNewTab()">↗ Open in new tab</button>
+        <button class="btn-download-html" id="downloadGameHtml" type="button" onclick="downloadGameHtml()">↓ Download HTML</button>
         <button class="btn-maximize" onclick="maximizeGame()">&#x26F6; Maximize</button>
       </div>
     </div>
@@ -492,6 +496,66 @@
         sendButton.textContent = 'Send';
       }
     }
+    async function downloadGameHtml() {
+      const button = document.getElementById('downloadGameHtml');
+      if (!game || !game.rawUrl) {
+        alert('This game does not have a directly downloadable HTML source.');
+        return;
+      }
+      const originalLabel = button.textContent;
+      button.disabled = true;
+      button.textContent = 'Preparing HTML...';
+      const source = String(game.rawUrl);
+      const candidates = [source];
+      const rawMatch = source.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
+      if (rawMatch) {
+        const owner = rawMatch[1], repo = rawMatch[2], branch = rawMatch[3], path = rawMatch[4];
+        candidates.push('https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + path);
+        candidates.push('https://raw.githack.com/' + owner + '/' + repo + '/' + branch + '/' + path);
+      }
+      let html = null;
+      let lastError = null;
+      try {
+        for (const url of [...new Set(candidates)]) {
+          try {
+            const response = await fetch(url, { mode: 'cors', cache: 'no-store' });
+            if (!response.ok) throw new Error('HTTP ' + response.status);
+            const content = await response.text();
+            if (!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(content)) {
+              throw new Error('The server did not return an HTML document.');
+            }
+            html = content;
+            break;
+          } catch (error) {
+            lastError = error;
+          }
+        }
+        if (html === null) throw lastError || new Error('Could not retrieve the HTML source.');
+        const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+        const objectUrl = URL.createObjectURL(blob);
+        const link = document.createElement('a');
+        const safeName = String(game.title || 'game').normalize('NFKD')
+          .replace(/[\u0300-\u036f]/g, '').replace(/[^a-zA-Z0-9_-]+/g, '-')
+          .replace(/^-+|-+$/g, '').toLowerCase() || 'game';
+        link.href = objectUrl;
+        link.download = safeName + '.html';
+        document.body.appendChild(link);
+        link.click();
+        link.remove();
+        setTimeout(function() { URL.revokeObjectURL(objectUrl); }, 60000);
+        button.textContent = 'HTML downloaded';
+      } catch (error) {
+        console.error('Could not download game HTML:', error);
+        alert('Could not download this game source. The source server may be unavailable or block browser downloads. Try again later.');
+        button.textContent = 'Download failed';
+      } finally {
+        setTimeout(function() {
+          button.disabled = false;
+          button.textContent = originalLabel;
+        }, 2200);
+      }
+    }
+
     function openGameInNewTab() {
       const sourceFrame = document.getElementById('gameFrame');
       const params = new URLSearchParams(window.location.search);
