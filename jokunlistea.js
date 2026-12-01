@@ -89,7 +89,7 @@ const gamesList = [
   },
   {
     "id": 11,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "2048 Cupcakes",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQXeQHaghE7Xho5W0fEb1C7tFOsMfGWxxbzVxCmWf5nK6r4Ob5tNYj5EZSW&s=10",
@@ -97,7 +97,7 @@ const gamesList = [
   },
   {
     "id": 12,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "2048",
     "addedAt": "2026-11-26",
     "image": "https://upload.wikimedia.org/wikipedia/commons/1/18/2048_logo.svg?utm_source=es.wikipedia.org&utm_campaign=index&utm_content=original",
@@ -241,7 +241,7 @@ const gamesList = [
   },
   {
     "id": 30,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Backrooms",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR9zctJ9S10_BhWj9Y2egy6jgRhY-2-7uuUpAvOy_pes07VYFP2HtiMbNk&s=10",
@@ -281,7 +281,7 @@ const gamesList = [
   },
   {
     "id": 35,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Bad Parenting",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/XBF1VnU6eOPWTuS1drE-JWWQK_Atv52nJr9OZEpvonL2nXiemQ-tQCScII__2I_9jHnt01P8VQVxk8J1SNEr",
@@ -297,7 +297,7 @@ const gamesList = [
   },
   {
     "id": 37,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Bad Time Simulator",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/sZ-yJhGPw8_Sg1_ITp8B-b-z4w971n1IZ5CMBrAAu7wXUfghYvs0SlzKvT-X-yxDuJJ_Pcca19OH40eZ4JDhVA",
@@ -305,7 +305,7 @@ const gamesList = [
   },
   {
     "id": 38,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Baldis Basics",
     "addedAt": "2026-11-26",
     "image": "https://tr.rbxcdn.com/180DAY-0adc3aae0f5317c8282d878a2ea2c156/500/280/Image/Jpeg/noFilter",
@@ -313,7 +313,7 @@ const gamesList = [
   },
   {
     "id": 39,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Bank Robbery 2",
     "addedAt": "2026-11-26",
     "image": "https://imgs.crazygames.com/bank-robbery-2/20221226200359/bank-robbery-2-cover?metadata=none&quality=100&width=1200&height=630&fit=crop",
@@ -321,7 +321,7 @@ const gamesList = [
   },
   {
     "id": 40,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Bank Robbery 3",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR-XCLQaw5GqfDnINMPBG0SoOsZDH3WbCU9AqTWN81lmA&s",
@@ -465,7 +465,7 @@ const gamesList = [
   },
   {
     "id": 58,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Bloxorz",
     "addedAt": "2026-11-26",
     "image": "https://www.coolmathgames.com/sites/default/files/Bloxorz_OG-logo.jpg",
@@ -489,7 +489,7 @@ const gamesList = [
   },
   {
     "id": 61,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Bob The Robber 2",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQknpmBvndtEbiMwJiLM4PHbHRjkAcGI8biQQ4FVp-58g&s",
@@ -497,7 +497,7 @@ const gamesList = [
   },
   {
     "id": 62,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Bob The Robber 5",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSiEH86SSp01XFlqtILoeypVwhfzvpGOEc7zEN_Q5JO6WjuLdI5K4BeogA&s=10",
@@ -505,7 +505,7 @@ const gamesList = [
   },
   {
     "id": 63,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Bob The Robber",
     "addedAt": "2026-11-26",
     "image": "https://www.coolmathgames.com/sites/default/files/BobTheRobber_OG-logo.jpg",
@@ -545,7 +545,7 @@ const gamesList = [
   },
   {
     "id": 68,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Breaking The Bank",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/breakingthebank.jpg",
@@ -553,7 +553,7 @@ const gamesList = [
   },
   {
     "id": 69,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Bubble Shooter",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/7JFfLNIQcxhSR8TpQ3ALUCvx-cv8mH6zyoUCB4PFuR6LVjzwwIVvunIMaGeI4NECbnzjUq4p64mPARH16H0F",
@@ -569,7 +569,7 @@ const gamesList = [
   },
   {
     "id": 71,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Candy Crush",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/171.png",
@@ -609,7 +609,7 @@ const gamesList = [
   },
   {
     "id": 76,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Chess",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/chess.jpg",
@@ -721,7 +721,7 @@ const gamesList = [
   },
   {
     "id": 90,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Cut The Rope 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/cuttherope.jpg",
@@ -729,7 +729,7 @@ const gamesList = [
   },
   {
     "id": 91,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Cut The Rope Holiday Gift",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/214.png",
@@ -737,7 +737,7 @@ const gamesList = [
   },
   {
     "id": 92,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Cut The Rope Time Travel",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/ctr-time-travel/thumb.png",
@@ -745,7 +745,7 @@ const gamesList = [
   },
   {
     "id": 93,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Cut The Rope",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/2bTmHHM7DBMVe7fLh16Em-J-tVBMFGL2HJCxPAMNF7gAYIfU6EZoYG1__lQ0cvFMEyp3GU9CGijZzEB1qJHF=s0-br30",
@@ -969,7 +969,7 @@ const gamesList = [
   },
   {
     "id": 121,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Escaping The Prison",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/escapingtheprison.jpg",
@@ -985,7 +985,7 @@ const gamesList = [
   },
   {
     "id": 123,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Evil Glitch",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/277.png",
@@ -1057,7 +1057,7 @@ const gamesList = [
   },
   {
     "id": 132,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Fleeing The Complex",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/fleeingthecomplex.jpg",
@@ -1089,7 +1089,7 @@ const gamesList = [
   },
   {
     "id": 136,
-    "row": "Terror",
+    "row": "Horror",
     "title": "FNAF 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/fnaf-2/fnaf-2.jpg",
@@ -1097,7 +1097,7 @@ const gamesList = [
   },
   {
     "id": 137,
-    "row": "Terror",
+    "row": "Horror",
     "title": "FNAF 3",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/fnaf-3/fnaf-3.png",
@@ -1105,7 +1105,7 @@ const gamesList = [
   },
   {
     "id": 138,
-    "row": "Terror",
+    "row": "Horror",
     "title": "FNAF 4",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/fnaf-4/thumb.png",
@@ -1113,7 +1113,7 @@ const gamesList = [
   },
   {
     "id": 139,
-    "row": "Terror",
+    "row": "Horror",
     "title": "FNAF Sister Location",
     "addedAt": "2026-11-26",
     "image": "https://sealcentral.net/games/files/FNAF-Sister/icon.jpg",
@@ -1121,7 +1121,7 @@ const gamesList = [
   },
   {
     "id": 140,
-    "row": "Terror",
+    "row": "Horror",
     "title": "FNAF",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/fnaf-1/favicon.png",
@@ -1265,7 +1265,7 @@ const gamesList = [
   },
   {
     "id": 158,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Granny 2",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/X_9WQbosx62FK2V2BK1Tuh2f3FuwyhrznBBodZ6nxGphIC0PwU0YxTVDRpOhbVKquz4UzgZ4SbjwQhVYOvEGnA",
@@ -1273,7 +1273,7 @@ const gamesList = [
   },
   {
     "id": 159,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Granny",
     "addedAt": "2026-11-26",
     "image": "https://truffled.lol/png/games/granny.webp",
@@ -1377,7 +1377,7 @@ const gamesList = [
   },
   {
     "id": 172,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Infiltrating The Airship",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/infiltratingtheairship.jpg",
@@ -1393,7 +1393,7 @@ const gamesList = [
   },
   {
     "id": 174,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Jacksmith",
     "addedAt": "2026-11-26",
     "image": "https://bagelcomics.com/thumbnails/jacksmith.jpg",
@@ -1449,7 +1449,7 @@ const gamesList = [
   },
   {
     "id": 181,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Learn To Fly 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/learntofly2/logo.jpg",
@@ -1457,7 +1457,7 @@ const gamesList = [
   },
   {
     "id": 182,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Learn To Fly 3",
     "addedAt": "2026-11-26",
     "image": "https://truffled.lol/games/ltf3/logo.png",
@@ -1473,7 +1473,7 @@ const gamesList = [
   },
   {
     "id": 184,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Learn To Fly",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/learntofly/icon.png",
@@ -1489,7 +1489,7 @@ const gamesList = [
   },
   {
     "id": 186,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Little Alchemy 2",
     "addedAt": "2026-11-26",
     "image": "https://i.ytimg.com/vi/lZ9yLQMVzoM/hqdefault.jpg",
@@ -1529,7 +1529,7 @@ const gamesList = [
   },
   {
     "id": 191,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Minesweeper",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/minesweeper.jpg",
@@ -1609,7 +1609,7 @@ const gamesList = [
   },
   {
     "id": 201,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Murder",
     "addedAt": "2026-11-26",
     "image": "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/baccf9660bfb476fe2c8ae9f5a2ec4d2/murder-logo.png",
@@ -1817,7 +1817,7 @@ const gamesList = [
   },
   {
     "id": 227,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Picos School",
     "addedAt": "2026-11-26",
     "image": "https://upload.wikimedia.org/wikipedia/en/5/52/Pico%27s_School_%281999%29_screenshot.png?utm_source=en.wikipedia.org&utm_campaign=index&utm_content=original",
@@ -1873,7 +1873,7 @@ const gamesList = [
   },
   {
     "id": 234,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Pou",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/23.png",
@@ -1961,7 +1961,7 @@ const gamesList = [
   },
   {
     "id": 245,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle School 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/riddleschool2/icon.png",
@@ -1969,7 +1969,7 @@ const gamesList = [
   },
   {
     "id": 246,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle School 3",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/riddleschool3/riddle-school-3.webp",
@@ -1977,7 +1977,7 @@ const gamesList = [
   },
   {
     "id": 247,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle School 4",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/riddleschool4/Untitled.jpeg",
@@ -1985,7 +1985,7 @@ const gamesList = [
   },
   {
     "id": 248,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle School 5",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/riddleschool5/Untitled.jpeg",
@@ -1993,7 +1993,7 @@ const gamesList = [
   },
   {
     "id": 249,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle School",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/riddleschool/RiddleSchool2.png",
@@ -2001,7 +2001,7 @@ const gamesList = [
   },
   {
     "id": 250,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle Transfer 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/riddletransfer2.jpg",
@@ -2009,7 +2009,7 @@ const gamesList = [
   },
   {
     "id": 251,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Riddle Transfer",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/riddletransfer.jpg",
@@ -2153,7 +2153,7 @@ const gamesList = [
   },
   {
     "id": 269,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 2",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTdX0oSdBDpUzZdBXxEllOn6C3Hrs1mP7JQfoaq-KN_zQ&s=10",
@@ -2161,7 +2161,7 @@ const gamesList = [
   },
   {
     "id": 270,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 3",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/snail-bob-3/snail-bob-3.png",
@@ -2169,7 +2169,7 @@ const gamesList = [
   },
   {
     "id": 271,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 4",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/snail-bob-4/snail-bob-4.png",
@@ -2177,7 +2177,7 @@ const gamesList = [
   },
   {
     "id": 272,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 5",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/snail-bob-5/snail-bob-5.jpg",
@@ -2185,7 +2185,7 @@ const gamesList = [
   },
   {
     "id": 273,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 6",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/snail-bob-6/snail-bob-6.png",
@@ -2193,7 +2193,7 @@ const gamesList = [
   },
   {
     "id": 274,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 7",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQdx87jc3HUhEHFw-DxUd3jqeu0yPhsSLtTu5Zhw3hbYfZC8wRCJ5KT-aG7&s=10",
@@ -2201,7 +2201,7 @@ const gamesList = [
   },
   {
     "id": 275,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob 8",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSMmfO-L6znh3hJ9d3cqnPDHcDy7t8nGvWH6RtdUhmXBQ&s=10",
@@ -2209,7 +2209,7 @@ const gamesList = [
   },
   {
     "id": 276,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Snail Bob",
     "addedAt": "2026-11-26",
     "image": "https://kizicdn.com/system/static/thumbs/big_tile_thumb/1783/thumb300_maxresdefault.jpg?1556203170",
@@ -2329,7 +2329,7 @@ const gamesList = [
   },
   {
     "id": 291,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Stealing The Diamond",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/stealingthediamond.jpg",
@@ -2481,7 +2481,7 @@ const gamesList = [
   },
   {
     "id": 310,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Tetrominoes",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSHofK9U0GqlPu5ULgVSfTGraHkEDzla18uWemjxYdQ0r3cvJjFPmRIfWI&s=10",
@@ -2489,7 +2489,7 @@ const gamesList = [
   },
   {
     "id": 311,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "The Impossible Quiz 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/theimpossiblequiz2.jpg",
@@ -2497,7 +2497,7 @@ const gamesList = [
   },
   {
     "id": 312,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "The Impossible Quiz",
     "addedAt": "2026-11-26",
     "image": "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3cd96c99-46c1-4ff0-b04a-82381ea07349/the-impossible-quiz-logo.png",
@@ -2569,7 +2569,7 @@ const gamesList = [
   },
   {
     "id": 321,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Trap The Cat",
     "addedAt": "2026-11-26",
     "image": "https://trap-thecat.github.io/bg1.png",
@@ -2577,7 +2577,7 @@ const gamesList = [
   },
   {
     "id": 322,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Trivia Crack",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/163.png",
@@ -2697,7 +2697,7 @@ const gamesList = [
   },
   {
     "id": 337,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 2",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/246.png",
@@ -2705,7 +2705,7 @@ const gamesList = [
   },
   {
     "id": 338,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 3",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/247.png",
@@ -2713,7 +2713,7 @@ const gamesList = [
   },
   {
     "id": 339,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 4",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/248.png",
@@ -2721,7 +2721,7 @@ const gamesList = [
   },
   {
     "id": 340,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 5",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/249.png",
@@ -2729,7 +2729,7 @@ const gamesList = [
   },
   {
     "id": 341,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 6",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/250.png",
@@ -2737,7 +2737,7 @@ const gamesList = [
   },
   {
     "id": 342,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 7",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/251.png",
@@ -2745,7 +2745,7 @@ const gamesList = [
   },
   {
     "id": 343,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely 8",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/252.png",
@@ -2753,7 +2753,7 @@ const gamesList = [
   },
   {
     "id": 344,
-    "row": "Aventura",
+    "row": "Adventure",
     "title": "Wheely",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/245.png",
@@ -2761,7 +2761,7 @@ const gamesList = [
   },
   {
     "id": 345,
-    "row": "Puzles",
+    "row": "Puzzle",
     "title": "Wordle Unlimited",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQoSY62s696QkCOAw-BbHT3QsJil7pYX0ednTIyoqMpowZQUcEDKmvmM3rh&s=10",
@@ -3002,7 +3002,7 @@ const gamesList = [
   },
               {
     "id": 374,
-    "row": "Terror",
+    "row": "Horror",
     "title": "Fears to Fathom",
     "addedAt": "2026-11-28",
     "image": "https://shared.fastly.steamstatic.com/store_item_assets/steam/apps/1671340/capsule_616x353.jpg?t=1794511343",
