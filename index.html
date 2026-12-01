@@ -215,12 +215,32 @@
         return dateB - dateA || b.index - a.index;
       });
     }
+    function getRecentPlays() {
+      const now = Date.now();
+      const cutoff = now - 10 * 24 * 60 * 60 * 1000;
+      const result = {};
+      try {
+        const saved = JSON.parse(localStorage.getItem('unblockedgames-recently-played') || '{}');
+        Object.keys(saved).forEach(function(id) {
+          const playedAt = Number(saved[id]);
+          if (Number.isFinite(playedAt) && playedAt >= cutoff && playedAt <= now + 60000) result[String(id)] = playedAt;
+        });
+      } catch (error) {
+        console.warn('Could not read recent play history:', error);
+      }
+      return result;
+    }
+    function sortByLastPlayed(items, recentPlays) {
+      return items.slice().sort(function(a,b) {
+        return (recentPlays[String(b.game.id)] || 0) - (recentPlays[String(a.game.id)] || 0) || a.index - b.index;
+      });
+    }
     function makeRow(title, items) {
       if (!items.length) return '';
       const orderedItems = title === 'Best Rated'
         ? items.slice().sort(function(a,b) { return gameRating(b.game) - gameRating(a.game) || a.index - b.index; })
-        : (title === 'Recently Added' ? sortByAddedDate(items) : sortByViews(items));
-      const filterValue = title === 'Most Popular' ? 'all-games' : (title === 'Recently Added' ? 'recently-added' : (title === 'Best Rated' ? 'best-rated' : title));
+        : (title === 'Recently Added' ? sortByAddedDate(items) : (title === 'Recently Played' ? sortByLastPlayed(items, getRecentPlays()) : sortByViews(items)));
+      const filterValue = title === 'Most Popular' ? 'all-games' : (title === 'Recently Added' ? 'recently-added' : (title === 'Recently Played' ? 'recently-played' : (title === 'Best Rated' ? 'best-rated' : title)));
       const viewAll = '<a class="view-all" href="#" data-genre-filter="' + encodeURIComponent(filterValue) + '">View all</a>';
       return '<section class="row"><div class="row-header"><h2 class="row-title">' + title +
         '</h2>' + viewAll + '</div>' +
@@ -235,8 +255,11 @@
       const genres = Array.from(new Set(regularItems.map(function(item) { return item.game.row || 'Other'; }))).sort(function(a,b) { return a.localeCompare(b); });
       const popular = allItems.slice().sort(function(a,b) { return gameViews(b.game,b.index) - gameViews(a.game,a.index); });
       const recent = regularItems.filter(function(item) { return item.game.addedAt && (Date.now() - new Date(item.game.addedAt + 'T00:00:00').getTime()) < 10 * 24 * 60 * 60 * 1000; }).sort(function(a,b) { return new Date(b.game.addedAt) - new Date(a.game.addedAt) || b.index - a.index; });
+      const recentPlays = getRecentPlays();
+      const recentlyPlayed = regularItems.filter(function(item) { return !!recentPlays[String(item.game.id)]; });
       catalog.innerHTML = (appItems.length ? makeRow('Other Apps & Services', appItems) + '<div class="catalog-separator catalog-separator-strong"></div>' : '') + [
         makeRow('Most Popular', popular),
+        makeRow('Recently Played', recentlyPlayed),
         makeRow('Recently Added', recent),
         makeRow('Best Rated', regularItems.filter(function(item) { return hasGameRating(item.game); }))
       ].concat(genres.map(function(genre) {
@@ -245,6 +268,7 @@
       const selected = Array.from(genreFilter.selectedOptions).map(function(option){return option.value;});
       genreFilter.innerHTML = '<option value="all-games">All games</option>';
       const appsOption = document.createElement('option'); appsOption.value = 'Other Apps & Services'; appsOption.textContent = 'Other Apps & Services'; genreFilter.appendChild(appsOption);
+      const playedOption = document.createElement('option'); playedOption.value = 'recently-played'; playedOption.textContent = 'Recently Played'; genreFilter.appendChild(playedOption);
       const recentOption = document.createElement('option'); recentOption.value = 'recently-added'; recentOption.textContent = 'Recently Added'; genreFilter.appendChild(recentOption);
       const ratedOption = document.createElement('option'); ratedOption.value = 'best-rated'; ratedOption.textContent = 'Best Rated'; genreFilter.appendChild(ratedOption);
       genres.forEach(function(genre) { const option = document.createElement('option'); option.value = genre; option.textContent = genre; genreFilter.appendChild(option); });
@@ -280,8 +304,10 @@
       const selectedGenres = Array.from(document.getElementById('genreFilter').selectedOptions).map(function(option){return option.value;});
       const allSelected = selectedGenres.indexOf('all-games') >= 0;
       const recentOnly = selectedGenres.indexOf('recently-added') >= 0;
+      const recentlyPlayedOnly = selectedGenres.indexOf('recently-played') >= 0;
+      const recentPlays = getRecentPlays();
       const bestRatedOnly = selectedGenres.indexOf('best-rated') >= 0;
-      const selectedGenreNames = selectedGenres.filter(function(value){return value !== 'all-games' && value !== 'recently-added' && value !== 'best-rated';});
+      const selectedGenreNames = selectedGenres.filter(function(value){return value !== 'all-games' && value !== 'recently-added' && value !== 'recently-played' && value !== 'best-rated';});
       const topBanner = document.getElementById('topBanner');
       const searchResults = document.getElementById('searchResults');
       const resultsGrid = document.getElementById('resultsGrid');
@@ -292,13 +318,13 @@
       const recentCutoff = Date.now() - 10 * 24 * 60 * 60 * 1000;
       const matches = gamesList.map(function(game,index) { return {game:game,index:index}; }).filter(function(item) {
         const addedTime = item.game.addedAt ? new Date(item.game.addedAt + 'T00:00:00').getTime() : 0;
-        return item.game.title.toLowerCase().includes(searchText) && (allSelected || selectedGenreNames.length === 0 || selectedGenreNames.indexOf(item.game.row || 'Other') >= 0) && (!recentOnly || (addedTime > 0 && addedTime >= recentCutoff)) && (!bestRatedOnly || hasGameRating(item.game));
+        return item.game.title.toLowerCase().includes(searchText) && (allSelected || selectedGenreNames.length === 0 || selectedGenreNames.indexOf(item.game.row || 'Other') >= 0) && (!recentOnly || (addedTime > 0 && addedTime >= recentCutoff)) && (!recentlyPlayedOnly || !!recentPlays[String(item.game.id)]) && (!bestRatedOnly || hasGameRating(item.game));
       });
       // "All games" is always ordered by total visits, highest first.
       // Keep the original catalog order only when two games have equal visits.
       const orderedMatches = bestRatedOnly
         ? matches.slice().sort(function(a,b) { return gameRating(b.game) - gameRating(a.game) || a.index - b.index; })
-        : (recentOnly ? sortByAddedDate(matches) : sortByViews(matches));
+        : (recentlyPlayedOnly ? sortByLastPlayed(matches, recentPlays) : (recentOnly ? sortByAddedDate(matches) : sortByViews(matches)));
       // Keep each heading label in its own text node so the language translator
       // can translate genre names before the result count is appended.
       resultsTitle.textContent = '';
@@ -309,6 +335,8 @@
       }
       if (bestRatedOnly) {
         appendTitlePart('Best Rated');
+      } else if (recentlyPlayedOnly) {
+        appendTitlePart('Recently Played');
       } else if (recentOnly) {
         appendTitlePart('Recently Added');
       } else if (allSelected) {
@@ -334,8 +362,8 @@
         renderFilterOptions(); document.getElementById('searchInput').value = ''; filterGames();
         window.scrollTo({ top: 0, behavior: 'smooth' }); return;
       }
-      if (genreName === 'recently-added') {
-        Array.from(filter.options).forEach(function(option){option.selected=option.value==='recently-added';});
+      if (genreName === 'recently-added' || genreName === 'recently-played') {
+        Array.from(filter.options).forEach(function(option){option.selected=option.value===genreName;});
         renderFilterOptions();
         document.getElementById('searchInput').value = '';
         filterGames();
