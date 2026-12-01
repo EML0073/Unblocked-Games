@@ -3053,7 +3053,7 @@ const gamesList = [
     "row": "Action",
     "title": "Brawl Simulator 3D",
     "addedAt": "2026-11-29",
-    "image": "https://geometry-games.io/data/image/game/brawl-simulator-3d/brawl-simulator-3d.png",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ0MTCeGEwdiPJv8QhKsjsBu4yBuW_3Yzf99IJgtDsr2yWpNp1LswhVbs&s=10",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clbrawlsimulator3d.html"
   },
   {
