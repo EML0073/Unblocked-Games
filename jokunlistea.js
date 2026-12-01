@@ -2076,7 +2076,7 @@ const gamesList = [
     "row": "Simulación",
     "title": "Sand Game",
     "addedAt": "2026-11-26",
-    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQsJgs-K8bsqPY9S4wIuOM5OEMYoXGzNF8BkwqSv2G0OGVtQ9_sUnszwM3M&s=10",
+    "image": "https://people.ece.cornell.edu/land/courses/ece5760/FinalProjects/f2010/ss868/ss868/sandcap.png",
     "rawUrl": "https://raw.githubusercontent.com/CoolDude2349/Offline-HTML-Games-Pack/master/offline/sand-game.html"
   },
   {
