@@ -299,6 +299,23 @@
     const game = gamesList.find(function(item) { return String(item.id) === String(id); });
     const stableId = game ? String(game.id) : String(id);
     if (game) {
+      // Keep a private, per-browser history of games opened during the last ten days.
+      // Stable game IDs ensure catalog edits do not change the history key.
+      try {
+        const historyKey = 'unblockedgames-recently-played';
+        const now = Date.now();
+        const cutoff = now - 10 * 24 * 60 * 60 * 1000;
+        const savedHistory = JSON.parse(localStorage.getItem(historyKey) || '{}');
+        const cleanedHistory = {};
+        Object.keys(savedHistory).forEach(function(gameId) {
+          const playedAt = Number(savedHistory[gameId]);
+          if (Number.isFinite(playedAt) && playedAt >= cutoff && playedAt <= now + 60000) cleanedHistory[String(gameId)] = playedAt;
+        });
+        cleanedHistory[String(game.id)] = now;
+        localStorage.setItem(historyKey, JSON.stringify(cleanedHistory));
+      } catch (error) {
+        console.warn('Could not save recent play history:', error);
+      }
       document.title = game.title;
       document.getElementById('gameTitle').textContent = game.title;
       document.getElementById('gameGenre').textContent = game.row;
