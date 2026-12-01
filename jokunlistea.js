@@ -73,7 +73,7 @@ const gamesList = [
   },
   {
     "id": 9,
-    "row": "Acción",
+    "row": "Action",
     "title": "12 Mini Battles",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/FClOK2_m2CnumMcsiRKf5W02wK9vsbfVHj4SPOd-Bw36rgtr_2hkaqw0MEHv-jzqRe_4EhIyNzMvVkm8LYdroQ",
@@ -225,7 +225,7 @@ const gamesList = [
   },
   {
     "id": 28,
-    "row": "Acción",
+    "row": "Action",
     "title": "Awesome Tanks 2",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTJAYfWitfhDyuteWfYuqsm2d3LifZioqVQQ-6kQKZW5BmZzrHinntsxzhq&s=10",
@@ -233,7 +233,7 @@ const gamesList = [
   },
   {
     "id": 29,
-    "row": "Acción",
+    "row": "Action",
     "title": "Awesome Tanks",
     "addedAt": "2026-11-26",
     "image": "https://www.coolmathgames.com/sites/default/files/AwesomeTanks_OG-logo.jpg",
@@ -249,7 +249,7 @@ const gamesList = [
   },
   {
     "id": 31,
-    "row": "Acción",
+    "row": "Action",
     "title": "Bacon May Die",
     "addedAt": "2026-11-26",
     "image": "https://play-lh.googleusercontent.com/70mRpAms5QRNqOGjxCtS-yt8PoMzB9BblzUp5koocjqD8wnHakF6Zr_1rOg5cEqnPCs07TYq8r_4GjPbQqY42w",
@@ -1169,7 +1169,7 @@ const gamesList = [
   },
   {
     "id": 146,
-    "row": "Acción",
+    "row": "Action",
     "title": "Funny Battle 2",
     "addedAt": "2026-11-26",
     "image": "https://sz-games.github.io/cover/FUNNYBATTLE2.webp",
@@ -1177,7 +1177,7 @@ const gamesList = [
   },
   {
     "id": 147,
-    "row": "Acción",
+    "row": "Action",
     "title": "Funny Battle",
     "addedAt": "2026-11-26",
     "image": "https://imgs.crazygames.com/funny-battle-simulator/20221031152054/funny-battle-simulator-cover?metadata=none&quality=60&height=3591",
@@ -1193,7 +1193,7 @@ const gamesList = [
   },
   {
     "id": 149,
-    "row": "Acción",
+    "row": "Action",
     "title": "Funny Shooter 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/a456pur/seraph/main/images/thumbnails/funnyshooter2.jpg",
@@ -1233,7 +1233,7 @@ const gamesList = [
   },
   {
     "id": 154,
-    "row": "Acción",
+    "row": "Action",
     "title": "Getaway Shootout",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/getawayshooter/img/index.jpg",
@@ -1385,7 +1385,7 @@ const gamesList = [
   },
   {
     "id": 173,
-    "row": "Acción",
+    "row": "Action",
     "title": "Iron Snout",
     "addedAt": "2026-11-26",
     "image": "https://icons-5.org/g4m3s/iron-snout/IronSnout.png",
@@ -1505,7 +1505,7 @@ const gamesList = [
   },
   {
     "id": 188,
-    "row": "Acción",
+    "row": "Action",
     "title": "Madness Project Nexus",
     "addedAt": "2026-11-26",
     "image": "https://gaming-cdn.com/images/products/9688/orig/madness-project-nexus-pc-juego-steam-cover.jpg?v=1702467158",
@@ -1881,7 +1881,7 @@ const gamesList = [
   },
   {
     "id": 235,
-    "row": "Acción",
+    "row": "Action",
     "title": "Ragdoll Archers",
     "addedAt": "2026-11-26",
     "image": "https://truffled.lol/games/ragdoll/arch.png",
@@ -1889,7 +1889,7 @@ const gamesList = [
   },
   {
     "id": 236,
-    "row": "Acción",
+    "row": "Action",
     "title": "Ragdoll Hit",
     "addedAt": "2026-11-26",
     "image": "https://img.poki-cdn.com/cdn-cgi/image/q=78,scq=50,width=1200,height=1200,fit=cover,f=png/3c892779be9dabb3589586c83ad3eeed/ragdoll-hit-logo.png",
@@ -2033,7 +2033,7 @@ const gamesList = [
   },
   {
     "id": 254,
-    "row": "Acción",
+    "row": "Action",
     "title": "Rooftop Snipers 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/BrowLu27/gamessite.github.io/main/projects/rooftop-snipers/thumb.png",
@@ -2041,7 +2041,7 @@ const gamesList = [
   },
   {
     "id": 255,
-    "row": "Acción",
+    "row": "Action",
     "title": "Rooftop Snipers",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/rooftopsnipers/logo.png",
@@ -2337,7 +2337,7 @@ const gamesList = [
   },
   {
     "id": 292,
-    "row": "Acción",
+    "row": "Action",
     "title": "Stick Archers Battle",
     "addedAt": "2026-11-26",
     "image": "https://i.ytimg.com/vi/vWcDZr6SIp0/maxresdefault.jpg",
@@ -2345,7 +2345,7 @@ const gamesList = [
   },
   {
     "id": 293,
-    "row": "Acción",
+    "row": "Action",
     "title": "Stick Fighter",
     "addedAt": "2026-11-26",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSXXISXyT7qeLYzEknIjgcEph2ifVPRG9sQZephSOJSB7vSZMzwUZzkUHM&s=10",
@@ -2353,7 +2353,7 @@ const gamesList = [
   },
   {
     "id": 294,
-    "row": "Acción",
+    "row": "Action",
     "title": "Stick Merge",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/ShadowDevLabs/files/main/stick-merge/splash.png",
@@ -2417,7 +2417,7 @@ const gamesList = [
   },
   {
     "id": 302,
-    "row": "Acción",
+    "row": "Action",
     "title": "Superhot",
     "addedAt": "2026-11-26",
     "image": "https://truffled.lol/games/superhot/icon.png",
@@ -2537,7 +2537,7 @@ const gamesList = [
   },
   {
     "id": 317,
-    "row": "Acción",
+    "row": "Action",
     "title": "Time Shooter 2",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/timeshooter2/ts2.jpg",
@@ -2545,7 +2545,7 @@ const gamesList = [
   },
   {
     "id": 318,
-    "row": "Acción",
+    "row": "Action",
     "title": "Time Shooter 3",
     "addedAt": "2026-11-26",
     "image": "https://raw.githubusercontent.com/gamesyte/gamesyte.github.io/main/timeshooter3/logo.png",
@@ -2673,7 +2673,7 @@ const gamesList = [
   },
   {
     "id": 334,
-    "row": "Acción",
+    "row": "Action",
     "title": "War The Knights",
     "addedAt": "2026-11-26",
     "image": "https://cdn.jsdelivr.net/gh/freebuisness/covers@main/284.png",
