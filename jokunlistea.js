@@ -3103,7 +3103,15 @@ const gamesList = [
     "addedAt": "2026-11-29",
     "image": "https://static.playgama.com/p-img/ph/reds-vs-blues-war/big_preview/0c5b30d20203474dac0d0bc0a335ae5d?width=1200",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clredvsbluewar.html"
-  }
+  },
+            {
+    "id": 387,
+    "row": "Simulación",
+    "title": "City RT",
+    "addedAt": "2026-12-02",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjtiMVq3CnBfcHGqbeYIh_44nlYmt0XOvrAtnKLLuIXGwAkVxKcowQCxj1&s=10",
+    "webUrl": "https://cityrt.com/play/"
+  },
 ];
 
 window.gamesList = gamesList;
