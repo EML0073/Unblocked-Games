@@ -3118,7 +3118,7 @@ const gamesList = [
     "title": "Sutan Futbola",
     "addedAt": "2026-12-02",
     "image": "https://sustatu.eus/media/photologue/photos/05-emakumeen-selekzioa.png",
-    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/sutanfutbola.html"
+    "rawUrl": "https://eml0073.github.io/jokuk/sutanfutbola.html"
   },
 ];
 
