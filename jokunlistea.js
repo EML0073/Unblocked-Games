@@ -3126,7 +3126,7 @@ const gamesList = [
     "title": "Tesla Roadster · Drive and Fly",
     "addedAt": "2026-12-02",
     "image": "https://i.ytimg.com/vi/OBPGRCoU_mQ/sddefault.jpg",
-    "rawUrl": "https://raw.githack.com/EML0073/jokuk/main/tesla-roadster-drive-and-fly.html"
+    "webUrl": "https://tesla-roadster-drive-and-fly.mindblown.ai/"
   }
 ];
 
