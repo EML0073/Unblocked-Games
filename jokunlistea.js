@@ -3112,6 +3112,14 @@ const gamesList = [
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTjtiMVq3CnBfcHGqbeYIh_44nlYmt0XOvrAtnKLLuIXGwAkVxKcowQCxj1&s=10",
     "webUrl": "https://cityrt.com/play/"
   },
+              {
+    "id": 388,
+    "row": "Deportes",
+    "title": "Sutan Futbola",
+    "addedAt": "2026-12-02",
+    "image": "https://sustatu.eus/media/photologue/photos/05-emakumeen-selekzioa.png",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/sutanfutbola.html"
+  },
 ];
 
 window.gamesList = gamesList;
