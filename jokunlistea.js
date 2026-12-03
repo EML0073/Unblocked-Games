@@ -3133,8 +3133,8 @@ const gamesList = [
     "row": "Horror",
     "title": "Stickmens Basics",
     "addedAt": "2026-12-03",
-    "image": "https://itch.io/favicon.ico",
-    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/main/stickmens-basics.html"
+    "image": "https://m.gjcdn.net/game-thumbnail/500/717336-crop0_55_640_415-vxrfhvpz-v4.webp",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/stickmens-basics/index.html"
   }
 ];
 
