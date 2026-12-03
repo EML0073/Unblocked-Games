@@ -3127,6 +3127,14 @@ const gamesList = [
     "addedAt": "2026-12-02",
     "image": "https://i.ytimg.com/vi/OBPGRCoU_mQ/sddefault.jpg",
     "webUrl": "https://tesla-roadster-drive-and-fly.mindblown.ai/"
+  },
+  {
+    "id": 390,
+    "row": "Horror",
+    "title": "Stickmens Basics",
+    "addedAt": "2026-12-03",
+    "image": "https://itch.io/favicon.ico",
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/main/stickmens-basics.html"
   }
 ];
 
