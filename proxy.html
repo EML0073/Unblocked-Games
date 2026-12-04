@@ -53,8 +53,8 @@ body[data-ug-theme="light"] .site-footer a{color:#303744}
 </header>
 <main>
 <section class="proxy-intro"><div><h1>Scramjet Proxy</h1><p class="intro-copy"><span id="proxyDescription">Browse the web directly from UNBLOCKEDgames, without leaving this page.</span><span class="intro-warning" id="proxyWarning">Some pages may not work correctly. Please be patient while they load, and reload the page if necessary.</span></p></div>
-<div class="proxy-actions"><a href="https://unblocked-games-proxy.onrender.com/" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a><button class="btn-maximize" id="maximizeProxy" type="button">Fullscreen</button></div></section>
-<p class="proxy-outage-notice">norbaitek hainbeste ibili do proxye (zertako ez det jakin nahi) limitea superau dezuela. Arreglauko det</p>\n<div class="proxy-frame-wrap" id="proxyFrameWrap"><iframe id="scramjetFrame" title="Scramjet Proxy" allow="cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; autoplay" referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
+<div class="proxy-actions"><a href="https://unblocked-games-proxy.enzonic.dev/" target="_blank" rel="noopener noreferrer">Open in new tab ↗</a><button class="btn-maximize" id="maximizeProxy" type="button">Fullscreen</button></div></section>
+<p class="proxy-outage-notice">norbaitek hainbeste ibili do proxye (zertako ez det jakin nahi) limitea superau dezuela. Arreglauko det</p>\n<div class="proxy-frame-wrap" id="proxyFrameWrap"><iframe id="scramjetFrame" title="Scramjet Proxy" allow="accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; usb; web-share; xr-spatial-tracking" allowfullscreen referrerpolicy="strict-origin-when-cross-origin"></iframe></div>
 
 </main>
 <footer class="site-footer"><a href="https://github.com/EML0073/Unblocked-Games">UNBLOCKEDgames</a> © 2026 by <a href="https://github.com/EML0073">EML_0073</a> is licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a><p>Games and their respective assets belong to their original creators and are not covered by this website's license.</p><p>Contact/Feedback: <a href="mailto:eml_0073@ni.eus">eml_0073@ni.eus</a> · <a href="pribatutasuna.html">Privacy Policy</a></p></footer>
@@ -72,7 +72,7 @@ const proxyCopy={
 const selectedCopy=proxyCopy[proxyLanguage]||proxyCopy.en;
 document.getElementById('proxyDescription').textContent=selectedCopy.description;
 document.getElementById('proxyWarning').textContent=selectedCopy.warning;
-const proxyUrl=new URL('https://unblocked-games-proxy.onrender.com/');
+const proxyUrl=new URL('https://unblocked-games-proxy.enzonic.dev/');
 proxyUrl.searchParams.set('lang',proxyLanguage);
 proxyUrl.searchParams.set('accent',proxyAccent);
 proxyUrl.searchParams.set('theme',proxyTheme);
