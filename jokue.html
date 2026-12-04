@@ -458,13 +458,15 @@
           gameFrame.srcdoc = '<!doctype html><html><body style="margin:0;background:#111;color:#eee;font:16px Arial;padding:24px">Could not load this game file. Check your connection and try again.</body></html>';
         });
       } else if (game.webUrl) {
-        // Only webUrl-only shortcuts use the embedded Scramjet proxy.
-        // Match the permissions/referrer policy of the working proxy.html iframe.
+        // Route every webUrl shortcut (YouTube, Instagram, social apps and web games)
+        // through the same Enzonic-hosted Scramjet instance as proxy.html.
+        // Keep the frame unsandboxed and grant the permissions these sites may request.
         gameFrame.removeAttribute('sandbox');
-        gameFrame.allow = 'cross-origin-isolated; clipboard-read; clipboard-write; fullscreen; autoplay';
+        gameFrame.allow = 'accelerometer; autoplay; camera; clipboard-read; clipboard-write; display-capture; encrypted-media; fullscreen; gamepad; geolocation; gyroscope; microphone; midi; payment; picture-in-picture; publickey-credentials-get; screen-wake-lock; usb; web-share; xr-spatial-tracking';
+        gameFrame.setAttribute('allowfullscreen', '');
         gameFrame.referrerPolicy = 'strict-origin-when-cross-origin';
         document.body.classList.add('web-shortcut-mode');
-        const proxyUrl = new URL('https://unblocked-games-proxy.onrender.com/');
+        const proxyUrl = new URL('https://unblocked-games-proxy.enzonic.dev/');
         proxyUrl.searchParams.set('embed', '1');
         proxyUrl.searchParams.set('url', game.webUrl);
         proxyUrl.searchParams.set('lang', localStorage.getItem('unblockedgames-language') || 'en');
