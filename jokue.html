@@ -175,26 +175,12 @@
         return;
       }
 
-      // Serve GitHub-hosted standalone HTML games as real pages through raw.githack.
-      // This fixes games such as Bob the Robber and Madness Project Nexus that
-      // depend on relative resources or browser APIs and fail inside blob:null.
-      const rawHtmlMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+\.html?)(?:[?#].*)?$/i);
-      if (rawHtmlMatch) {
-        const isJokukHostedGame = rawHtmlMatch[1].toLowerCase() === 'eml0073' &&
-          rawHtmlMatch[2].toLowerCase() === 'jokuk' &&
-          (rawHtmlMatch[4].startsWith('sutanfutbola/') || rawHtmlMatch[4].startsWith('stickmens-basics/'));
-        // Use jsDelivr for these multi-file games: it serves HTML/JS with the
-        // correct MIME types and supports cross-origin asset requests. The
-        // catalog still stores the canonical raw.githubusercontent.com index URL.
-        const directUrl = isJokukHostedGame
-          ? 'https://cdn.jsdelivr.net/gh/' + rawHtmlMatch[1] + '/' + rawHtmlMatch[2] + '@' + rawHtmlMatch[3] + '/' + rawHtmlMatch[4]
-          : 'https://cdn.jsdelivr.net/gh/' + rawHtmlMatch[1] + '/' + rawHtmlMatch[2] + '@' + rawHtmlMatch[3] + '/' + rawHtmlMatch[4];
-        frame.setAttribute('sandbox', directGameSandbox);
-        frame.dataset.loadingFailed = 'false';
-        frame.dataset.sourceUrl = directUrl;
-        frame.src = directUrl;
-        return;
-      }
+      // For ordinary GitHub HTML games, fetch and validate the document before
+      // placing it in the frame. Some CDNs serve .html with text/plain, which
+      // makes an iframe display the source code instead of rendering the game.
+      // The Blob path below forces text/html and preserves relative asset paths
+      // through a resolved <base>. Keep only the Unity exception above on a
+      // direct URL because those builds require a real HTTP origin.
 
       // Convertir el HTML descargado en un documento real para el iframe.
       function sourceCandidates(source) {
