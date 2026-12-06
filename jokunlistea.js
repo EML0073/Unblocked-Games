@@ -3136,6 +3136,14 @@ const gamesList = [
     "image": "https://m.gjcdn.net/game-thumbnail/500/717336-crop0_55_640_415-vxrfhvpz-v4.webp",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/main/stickmens-basics/index.html"
   }
+  {
+    "id": 391,
+    "row": "Carreras",
+    "title": "LibreCorsa",
+    "addedAt": "2026-12-06",
+    "image": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/public/press/screenshots/title-menu.webp",
+    "webUrl": "https://librecorsa.org/"
+  },
 ];
 
 window.gamesList = gamesList;
