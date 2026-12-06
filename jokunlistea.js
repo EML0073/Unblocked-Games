@@ -3143,7 +3143,7 @@ const gamesList = [
     "addedAt": "2026-12-06",
     "image": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/public/press/screenshots/title-menu.webp",
     "webUrl": "https://librecorsa.org/"
-  },
+  }
 ];
 
 window.gamesList = gamesList;
