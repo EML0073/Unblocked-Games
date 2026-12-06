@@ -3135,7 +3135,7 @@ const gamesList = [
     "addedAt": "2026-12-03",
     "image": "https://m.gjcdn.net/game-thumbnail/500/717336-crop0_55_640_415-vxrfhvpz-v4.webp",
     "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/main/stickmens-basics/index.html"
-  }
+  },
   {
     "id": 391,
     "row": "Carreras",
