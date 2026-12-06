@@ -3118,7 +3118,7 @@ const gamesList = [
     "title": "Sutan Futbola",
     "addedAt": "2026-12-02",
     "image": "https://sustatu.eus/media/photologue/photos/05-emakumeen-selekzioa.png",
-    "webUrl": "https://raw.githack.com/EML0073/jokuk/main/sutanfutbola/index.html"
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/main/sutanfutbola/index.html"
   },
   {
     "id": 389,
@@ -3134,7 +3134,7 @@ const gamesList = [
     "title": "Stickmens Basics",
     "addedAt": "2026-12-03",
     "image": "https://m.gjcdn.net/game-thumbnail/500/717336-crop0_55_640_415-vxrfhvpz-v4.webp",
-    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/stickmens-basics/index.html"
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/main/stickmens-basics/index.html"
   }
 ];
 
