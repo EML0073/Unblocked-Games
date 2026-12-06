@@ -166,8 +166,8 @@
         // Fork N Sausage is served from its original CDN folder so its Brotli assets
         // and Unity loader keep the same origin/base path as the upstream release.
         const directUrl = unityDirectMatch[4].toLowerCase() === 'clforknsausage.html'
-          ? 'https://raw.githack.com/EML0073/jokuk/779932545a3ae9f633778bd47dc561c9c295b20f/clforknsausage.html'
-          : 'https://raw.githack.com/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '/' + gameCommit + '/' + unityDirectMatch[4];
+          ? 'https://cdn.jsdelivr.net/gh/EML0073/jokuk@779932545a3ae9f633778bd47dc561c9c295b20f/clforknsausage.html'
+          : 'https://cdn.jsdelivr.net/gh/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '@' + gameCommit + '/' + unityDirectMatch[4];
         frame.setAttribute('sandbox', directGameSandbox);
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directUrl;
@@ -188,7 +188,7 @@
         // catalog still stores the canonical raw.githubusercontent.com index URL.
         const directUrl = isJokukHostedGame
           ? 'https://cdn.jsdelivr.net/gh/' + rawHtmlMatch[1] + '/' + rawHtmlMatch[2] + '@' + rawHtmlMatch[3] + '/' + rawHtmlMatch[4]
-          : 'https://raw.githack.com/' + rawHtmlMatch[1] + '/' + rawHtmlMatch[2] + '/' + rawHtmlMatch[3] + '/' + rawHtmlMatch[4];
+          : 'https://cdn.jsdelivr.net/gh/' + rawHtmlMatch[1] + '/' + rawHtmlMatch[2] + '@' + rawHtmlMatch[3] + '/' + rawHtmlMatch[4];
         frame.setAttribute('sandbox', directGameSandbox);
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directUrl;
@@ -206,13 +206,13 @@
         if (cdn) {
           const owner=cdn[1], repo=cdn[2], branch=cdn[3], file=cdn[4];
           const rawUrl='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+file;
-          return [source,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://raw.githack.com/'+owner+'/'+repo+'/'+branch+'/'+file,rawUrl];
+          return [source,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,rawUrl];
         }
         if (githubRaw || raw) {
           const match = githubRaw || raw;
           const owner=match[1], repo=match[2], branch=match[3], file=match[4];
           const canonicalRaw='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+file;
-          return [canonicalRaw,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://raw.githack.com/'+owner+'/'+repo+'/'+branch+'/'+file];
+          return ['https://cdn.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,canonicalRaw];
         }
         return [source];
       }
@@ -549,7 +549,7 @@
       if (rawMatch) {
         const owner = rawMatch[1], repo = rawMatch[2], branch = rawMatch[3], path = rawMatch[4];
         candidates.push('https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + path);
-        candidates.push('https://raw.githack.com/' + owner + '/' + repo + '/' + branch + '/' + path);
+        candidates.push('https://fastly.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + path);
       }
       let html = null;
       let lastError = null;
