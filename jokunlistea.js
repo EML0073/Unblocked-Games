@@ -3014,7 +3014,7 @@ const gamesList = [
     "title": "GTA Vice City",
     "addedAt": "2026-11-28",
     "image": "https://assetsio.gnwcdn.com/co2lbb.jpg?width=2048&height=2048&fit=bounds&quality=85&format=jpg&auto=webp",
-    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/gta-vice-city.html"
+    "rawUrl": "https://raw.githubusercontent.com/EML0073/jokuk/refs/heads/main/clgtavc.html"
   },
        {
     "id": 376,
