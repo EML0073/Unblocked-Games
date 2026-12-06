@@ -3139,9 +3139,9 @@ const gamesList = [
   {
     "id": 391,
     "row": "Carreras",
-    "title": "LibreCorsa",
+    "title": "Libre Corsa",
     "addedAt": "2026-12-06",
-    "image": "https://raw.githubusercontent.com/librecorsa/librecorsa/main/public/press/screenshots/title-menu.webp",
+    "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKWG9QVbFOpYJZQiz2VaftLQQvxRnadrRY7EQG9aRGuImeiDAXLsTjnQx2&s=10",
     "webUrl": "https://librecorsa.org/"
   }
 ];
