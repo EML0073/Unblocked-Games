@@ -182,7 +182,7 @@
       if (rawHtmlMatch) {
         const isJokukHostedGame = rawHtmlMatch[1].toLowerCase() === 'eml0073' &&
           rawHtmlMatch[2].toLowerCase() === 'jokuk' &&
-          /^(?:sutanfutbola|stickmens-basics)\\//i.test(rawHtmlMatch[4]);
+          (rawHtmlMatch[4].startsWith('sutanfutbola/') || rawHtmlMatch[4].startsWith('stickmens-basics/'));
         // Use jsDelivr for these multi-file games: it serves HTML/JS with the
         // correct MIME types and supports cross-origin asset requests. The
         // catalog still stores the canonical raw.githubusercontent.com index URL.
