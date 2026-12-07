@@ -278,63 +278,41 @@
     }
 
     async function loadRawHtmlIntoFrame(frame, url) {
-      // Descarga el mismo HTML original que ofrece el botón "Download HTML" y
-      // lo ejecuta como documento HTML dentro del iframe. Solo se añade <base>
-      // para que sus recursos relativos sigan apuntando a la carpeta original.
+      // Ejecuta el HTML original como una página web real. GitHub Raw sirve
+      // HTML como text/plain; raw.githack lo sirve con Content-Type correcto.
+      // Al navegar directamente, el navegador resuelve scripts, WASM y rutas
+      // relativas como en una página normal, sin fetch, Blob ni reescrituras.
       const sourceUrl = String(url);
-      const candidates = [sourceUrl];
+      let executableUrl = sourceUrl;
+
       const rawMatch = sourceUrl.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
       if (rawMatch) {
         const owner = rawMatch[1], repo = rawMatch[2], branch = rawMatch[3], filePath = rawMatch[4];
-        candidates.push('https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filePath);
-        candidates.push('https://fastly.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filePath);
-      }
-
-      let html = null;
-      let lastError = null;
-      for (const candidate of [...new Set(candidates)]) {
-        try {
-          const response = await fetch(candidate, { mode: 'cors', cache: 'no-store' });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-          const content = await response.text();
-          if (!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(content)) {
-            throw new Error('El servidor no ha devuelto un documento HTML.');
-          }
-          html = content;
-          break;
-        } catch (error) {
-          lastError = error;
-        }
-      }
-      if (html === null) throw lastError || new Error('No se pudo descargar el HTML original.');
-
-      // Un Blob permite que el navegador interprete el contenido como text/html
-      // aunque GitHub Raw lo entregue como text/plain. No se reescriben scripts.
-      const baseUrl = new URL('.', sourceUrl).href;
-      const baseTag = '<base href="' + baseUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
-      if (/<head(?:\s[^>]*)?>/i.test(html)) {
-        if (/<base\b/i.test(html)) {
-          html = html.replace(/<base\b[^>]*>/i, baseTag);
-        } else {
-          html = html.replace(/<head(?:\s[^>]*)?>/i, function(head) { return head + baseTag; });
-        }
-      } else if (/<html(?:\s[^>]*)?>/i.test(html)) {
-        html = html.replace(/<html(?:\s[^>]*)?>/i, function(openingHtml) {
-          return openingHtml + '<head>' + baseTag + '</head>';
-        });
+        executableUrl = 'https://raw.githack.com/' + owner + '/' + repo + '/' + branch + '/' + filePath;
       } else {
-        html = '<head>' + baseTag + '</head>' + html;
+        const gistMatch = sourceUrl.match(/^https:\/\/gist\.githubusercontent\.com\/([^/]+)\/([^/]+)\/raw\/([^/]+)\/(.+)$/i);
+        if (gistMatch) {
+          executableUrl = 'https://gist.githack.com/' + gistMatch[1] + '/' + gistMatch[2] + '/raw/' + gistMatch[3] + '/' + gistMatch[4];
+        } else {
+          const githubRawMatch = sourceUrl.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
+          if (githubRawMatch) {
+            executableUrl = 'https://raw.githack.com/' + githubRawMatch[1] + '/' + githubRawMatch[2] + '/' + githubRawMatch[3] + '/' + githubRawMatch[4];
+          }
+        }
       }
 
-      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
-      const blobUrl = URL.createObjectURL(blob);
-      if (frame.dataset.blobUrl) URL.revokeObjectURL(frame.dataset.blobUrl);
-      frame.setAttribute('sandbox', 'allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation');
+      if (!/^https:\/\/(?:raw|gist)\.githack\.com\//i.test(executableUrl) && executableUrl === sourceUrl) {
+        throw new Error('No hay un servidor HTML compatible para esta URL.');
+      }
+
+      // raw.githack es un origen distinto al de UNBLOCKEDgames. Por eso se
+      // puede permitir su propio origen y almacenamiento sin dar acceso al padre.
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation');
       frame.dataset.loadingFailed = 'false';
       frame.dataset.sourceUrl = sourceUrl;
-      frame.dataset.blobUrl = blobUrl;
+      frame.dataset.openDirectUrl = executableUrl;
       frame.removeAttribute('srcdoc');
-      frame.src = blobUrl;
+      frame.src = executableUrl;
     }
 
     window.addEventListener('pagehide',function(){
