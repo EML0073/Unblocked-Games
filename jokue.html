@@ -147,27 +147,116 @@
       if (failed) gameFrameElement.dataset.loadingFailed = 'true';
     }
 
+    // Games run in an opaque-origin sandbox. Provide isolated, per-game storage
+    // without granting third-party game code access to the parent page's origin.
+    function makeGameCompatibilityScript(gameId, initialStorage) {
+      const code = String.raw`(function(gameId, initialStorage) {
+        if (window.__unblockedGameCompatibilityInstalled) return;
+        window.__unblockedGameCompatibilityInstalled = true;
+
+        function notify(area, action, key, value) {
+          try {
+            parent.postMessage({
+              __unblockedGameStorage: true,
+              gameId: String(gameId),
+              area: area,
+              action: action,
+              key: key,
+              value: value
+            }, '*');
+          } catch (error) {}
+        }
+
+        function makeStorage(area, seed, persistent) {
+          const values = Object.create(null);
+          if (seed && typeof seed === 'object') {
+            Object.keys(seed).forEach(function(key) { values[key] = String(seed[key]); });
+          }
+          const target = Object.create(null);
+          Object.defineProperties(target, {
+            length: { configurable: true, enumerable: false, get: function() { return Object.keys(values).length; } },
+            key: { configurable: true, enumerable: false, value: function(index) { return Object.keys(values)[Number(index)] ?? null; } },
+            getItem: { configurable: true, enumerable: false, value: function(key) { key = String(key); return Object.prototype.hasOwnProperty.call(values, key) ? values[key] : null; } },
+            setItem: { configurable: true, enumerable: false, value: function(key, value) { key = String(key); value = String(value); values[key] = value; if (persistent) notify(area, 'set', key, value); } },
+            removeItem: { configurable: true, enumerable: false, value: function(key) { key = String(key); delete values[key]; if (persistent) notify(area, 'remove', key); } },
+            clear: { configurable: true, enumerable: false, value: function() { Object.keys(values).forEach(function(key) { delete values[key]; }); if (persistent) notify(area, 'clear'); } }
+          });
+          return new Proxy(target, {
+            get: function(target, property, receiver) {
+              if (typeof property === 'string' && !Reflect.has(target, property)) {
+                return Object.prototype.hasOwnProperty.call(values, property) ? values[property] : undefined;
+              }
+              return Reflect.get(target, property, receiver);
+            },
+            set: function(target, property, value, receiver) {
+              if (typeof property === 'string' && !Reflect.has(target, property)) {
+                values[property] = String(value);
+                if (persistent) notify(area, 'set', property, values[property]);
+                return true;
+              }
+              return Reflect.set(target, property, value, receiver);
+            },
+            deleteProperty: function(target, property) {
+              if (typeof property === 'string' && Object.prototype.hasOwnProperty.call(values, property)) {
+                delete values[property];
+                if (persistent) notify(area, 'remove', property);
+              }
+              return true;
+            },
+            ownKeys: function(target) {
+              return Reflect.ownKeys(target).concat(Object.keys(values).filter(function(key) { return !Reflect.has(target, key); }));
+            },
+            getOwnPropertyDescriptor: function(target, property) {
+              if (!Reflect.has(target, property) && Object.prototype.hasOwnProperty.call(values, property)) {
+                return { configurable: true, enumerable: true, writable: true, value: values[property] };
+              }
+              return Reflect.getOwnPropertyDescriptor(target, property);
+            }
+          });
+        }
+
+        const localStore = makeStorage('localStorage', initialStorage, true);
+        const sessionStore = makeStorage('sessionStorage', {}, false);
+        try { Object.defineProperty(window, 'localStorage', { configurable: true, get: function() { return localStore; } }); }
+        catch (error) { try { window.localStorage = localStore; } catch (ignored) {} }
+        try { Object.defineProperty(window, 'sessionStorage', { configurable: true, get: function() { return sessionStore; } }); }
+        catch (error) { try { window.sessionStorage = sessionStore; } catch (ignored) {} }
+
+        // Some offline-pack games write a Google Gadget Module containing the
+        // actual game HTML inside CDATA. Render that HTML instead of the XML shell.
+        const nativeWrite = Document.prototype.write;
+        if (nativeWrite && !Document.prototype.__unblockedModuleWritePatch) {
+          Object.defineProperty(Document.prototype, '__unblockedModuleWritePatch', { value: true });
+          Document.prototype.write = function() {
+            const parts = Array.prototype.slice.call(arguments);
+            const written = parts.join('');
+            if (/<Module\b/i.test(written) && /<Content\b/i.test(written)) {
+              const cdata = written.match(/<!\[CDATA\[([\s\S]*?)\]\]>/i);
+              if (cdata) return nativeWrite.call(this, cdata[1]);
+            }
+            return nativeWrite.apply(this, parts);
+          };
+        }
+      })(${JSON.stringify(String(gameId))}, ${JSON.stringify(initialStorage || {}).replace(/</g, '\\u003c')});`;
+      return '<script>' + code + '<\\/script>';
+    }
+
     async function loadRawHtmlIntoFrame(frame, url) {
       // Cross-origin game documents need their real origin for relative assets,
       // localStorage, module imports and postMessage. Keep the sandbox, but grant
       // same-origin only to direct external documents (never to fetched Blob HTML).
       const restrictedGameSandbox = 'allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation';
       const directGameSandbox = restrictedGameSandbox + ' allow-same-origin';
-      // Unity builds need a real HTTP origin: loading their HTML as a Blob
-      // can give Unity's cross-origin asset requests an opaque/null origin.
-      const unityDirectMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|clredvsbluewar\.html|bus-sim\.html|clRedBall4\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html)$/i);
-      if (unityDirectMatch) {
-        const pinnedGameCommits = {
-          'bus-sim.html': '6c7d3a2ea9d42ff5a9e01684667420a9a0d2e7de',
-          'clbrawlsimulator3d.html': 'd80790897298fd254d200a4af3080a484fe0dadf',
-          'clforknsausage.html': '779932545a3ae9f633778bd47dc561c9c295b20f'
-        };
-        const gameCommit = pinnedGameCommits[unityDirectMatch[4]] || unityDirectMatch[3];
-        // Fork N Sausage is served from its original CDN folder so its Brotli assets
-        // and Unity loader keep the same origin/base path as the upstream release.
-        const directUrl = unityDirectMatch[4].toLowerCase() === 'clforknsausage.html'
-          ? 'https://cdn.jsdelivr.net/gh/EML0073/jokuk@779932545a3ae9f633778bd47dc561c9c295b20f/clforknsausage.html'
-          : 'https://cdn.jsdelivr.net/gh/' + unityDirectMatch[1] + '/' + unityDirectMatch[2] + '@' + gameCommit + '/' + unityDirectMatch[4];
+      // Large split-file games need a real HTTP origin for fetch/XHR and browser
+      // storage. Load these from jsDelivr directly; their HTML remains cross-origin
+      // from this site, so allow-same-origin does not grant access to the parent.
+      // Unity HTML known to be served as text/plain stays on the Blob path below.
+      const directMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|bus-sim\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html|clgtavc\.html)$/i);
+      if (directMatch) {
+        const owner = directMatch[1], repo = directMatch[2], branch = directMatch[3], filename = directMatch[4];
+        // Always use the current catalog branch. The previous Brawl pin pointed
+        // to an older HTML snapshot whose asset base referenced a stale repository.
+        const directUrl = 'https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filename;
         frame.setAttribute('sandbox', directGameSandbox);
         frame.dataset.loadingFailed = 'false';
         frame.dataset.sourceUrl = directUrl;
@@ -203,30 +292,14 @@
         return [source];
       }
 
-      // Gist games must keep their own origin: converting their HTML to
-      // blob: makes relative fetch() requests cross-origin and can stall loaders.
-      const gistSource = String(url).match(/^https:\/\/gist\.githubusercontent\.com\/([^/]+)\/([a-f0-9]+)\/raw\/([^/]+)\/([^/?#]+)$/i);
-      if (gistSource) {
-        const directGistUrl = 'https://gistcdn.githack.com/' + gistSource[1] + '/' + gistSource[2] + '/raw/' + gistSource[3] + '/' + gistSource[4];
-        frame.setAttribute('sandbox', directGameSandbox);
-        frame.dataset.loadingFailed = 'false';
-        frame.dataset.sourceUrl = directGistUrl;
-        frame.src = directGistUrl;
-        return;
-      }
-
-      let lastError=null;
+      let lastError = null;
       for (const candidate of [...new Set(sourceCandidates(String(url)))]) {
+        const controller = new AbortController();
+        const timeout = setTimeout(function() { controller.abort(); }, 45000);
         try {
-          const controller = new AbortController();
-          const timeout = setTimeout(function(){ controller.abort(); }, 15000);
-          let response;
-          try {
-            response = await fetch(candidate,{mode:'cors',cache:'no-store',signal:controller.signal});
-          } finally {
-            clearTimeout(timeout);
-          }
-          if(!response.ok) throw new Error('HTTP '+response.status);
+          const response = await fetch(candidate, { mode: 'cors', cache: 'no-store', signal: controller.signal });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+
           let html;
           let baseUrl = candidate;
           if (/^https:\/\/api\.github\.com\/gists\//i.test(candidate)) {
@@ -242,45 +315,61 @@
           } else {
             html = await response.text();
           }
-          if(!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(html)) {
+
+          if (!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(html)) {
             throw new Error('El servidor no ha devuelto contenido HTML');
           }
-          // Algunos servidores GitHub/CDN entregan archivos .html como text/plain.
-          // Cargar esa URL directamente en el iframe muestra el código fuente.
-          // Tras validar que la respuesta es HTML, crear un Blob text/html y
-          // conservar la URL base original para resolver rutas relativas.
-          // Keep an HTML game's own <base href> when it has one. Prepending
-          // another base tag makes the first one win and silently redirects every
-          // relative Unity asset request to the repository's raw HTML directory.
+
           let documentHtml = html;
-          const baseMatch = documentHtml.match(/<base\b[^>]*>/i);
-          if (baseMatch) {
-            const hrefMatch = baseMatch[0].match(/\bhref\s*=\s*(["'])(.*?)\1/i);
-            if (hrefMatch) {
-              const resolvedHref = new URL(hrefMatch[2], new URL('.', baseUrl)).href;
-              const normalizedBase = baseMatch[0].replace(hrefMatch[0], 'href="'+resolvedHref.replace(/"/g,'&quot;')+'"');
-              documentHtml = documentHtml.replace(baseMatch[0], normalizedBase);
+          const baseDirectory = new URL('.', baseUrl).href;
+          const defaultBaseTag = '<base href="' + baseDirectory.replace(/"/g, '&quot;') + '">';
+          const bootstrap = makeGameCompatibilityScript(String(game.id), readGameStorageSeed());
+
+          // Do not match <head>/<base> strings inside inline JavaScript. Some
+          // games write their entire HTML document from a script; the old regex
+          // inserted markup into that string and broke the script before startup.
+          const headMatch = /<head(?:\s[^>]*)?>/i.exec(documentHtml);
+          const firstScriptMatch = /<script\b/i.exec(documentHtml);
+          const hasRealHead = !!headMatch && (!firstScriptMatch || headMatch.index < firstScriptMatch.index);
+
+          if (hasRealHead) {
+            let baseTag = defaultBaseTag;
+            const headStart = headMatch.index + headMatch[0].length;
+            const headEnd = documentHtml.toLowerCase().indexOf('</head>', headStart);
+            const actualHead = documentHtml.slice(headStart, headEnd >= 0 ? headEnd : documentHtml.length);
+            const existingBase = /<base\b[^>]*>/i.exec(actualHead);
+            if (existingBase) {
+              const hrefMatch = existingBase[0].match(/\bhref\s*=\s*(["'])(.*?)\1/i);
+              if (hrefMatch) {
+                const resolvedHref = new URL(hrefMatch[2], baseDirectory).href;
+                baseTag = existingBase[0].replace(hrefMatch[0], 'href="' + resolvedHref.replace(/"/g, '&quot;') + '"');
+              }
+              const removeAt = headStart + existingBase.index;
+              documentHtml = documentHtml.slice(0, removeAt) + documentHtml.slice(removeAt + existingBase[0].length);
             }
+            const refreshedHead = /<head(?:\s[^>]*)?>/i.exec(documentHtml);
+            const insertAt = refreshedHead.index + refreshedHead[0].length;
+            documentHtml = documentHtml.slice(0, insertAt) + baseTag + bootstrap + documentHtml.slice(insertAt);
           } else {
-            const base = '<base href="'+new URL('.',baseUrl).href.replace(/"/g,'&quot;')+'">';
-            documentHtml = /<head(?:\s[^>]*)?>/i.test(documentHtml)
-              ? documentHtml.replace(/<head(?:\s[^>]*)?>/i, match => match + base)
-              : '<!doctype html><html><head>'+base+'</head><body>'+documentHtml+'</body></html>';
+            // Invalid/pre-head script wrappers are normalized so the compatibility
+            // bootstrap and base URL exist before any game code executes.
+            documentHtml = '<!doctype html><html><head>' + defaultBaseTag + bootstrap + '</head><body>' + documentHtml + '</body></html>';
           }
-          const blob=new Blob([documentHtml],{type:'text/html;charset=utf-8'});
-          const blobUrl=URL.createObjectURL(blob);
-          // Fetched Blob documents are not trusted to share the site's origin.
-          // Restore the opaque-origin sandbox for this fallback path.
+
+          const blob = new Blob([documentHtml], { type: 'text/html;charset=utf-8' });
+          const blobUrl = URL.createObjectURL(blob);
           frame.setAttribute('sandbox', restrictedGameSandbox);
           frame.dataset.loadingFailed = 'false';
-          frame.src=blobUrl;
-          frame.dataset.blobUrl=blobUrl;
+          frame.src = blobUrl;
+          frame.dataset.blobUrl = blobUrl;
           return;
-        } catch(error) {
-          lastError=error;
+        } catch (error) {
+          lastError = error;
+        } finally {
+          clearTimeout(timeout);
         }
       }
-      throw lastError||new Error('No se pudo descargar el HTML del juego');
+      throw lastError || new Error('No se pudo descargar el HTML del juego');
     }
 
     window.addEventListener('pagehide',function(){
@@ -441,6 +530,40 @@
       });
       loadGameRating();
       const gameFrame = document.getElementById('gameFrame');
+      const gameStorageKey = 'unblockedgames-game-storage-v1:' + stableId;
+      function readGameStorageSeed() {
+        try {
+          const saved = JSON.parse(localStorage.getItem(gameStorageKey) || '{}');
+          return saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+        } catch (error) {
+          return {};
+        }
+      }
+      window.addEventListener('message', function(event) {
+        if (event.source !== gameFrame.contentWindow) return;
+        const data = event.data;
+        if (!data || data.__unblockedGameStorage !== true || data.gameId !== stableId || data.area !== 'localStorage') return;
+        try {
+          if (data.action === 'clear') {
+            localStorage.removeItem(gameStorageKey);
+            return;
+          }
+          const saved = readGameStorageSeed();
+          if (typeof data.key !== 'string' || data.key.length > 4096) return;
+          if (data.action === 'set') {
+            const value = String(data.value ?? '');
+            if (value.length > 4000000) return;
+            saved[data.key] = value;
+          } else if (data.action === 'remove') {
+            delete saved[data.key];
+          } else {
+            return;
+          }
+          localStorage.setItem(gameStorageKey, JSON.stringify(saved));
+        } catch (error) {
+          console.warn('Could not persist isolated game storage:', error);
+        }
+      });
       // rawUrl always wins, even if an entry also has webUrl. Raw HTML games and
       // the Nautilus OS shortcut must use the normal direct loader, never Scramjet.
       if (game.rawUrl) {
