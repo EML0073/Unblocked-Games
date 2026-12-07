@@ -278,24 +278,63 @@
     }
 
     async function loadRawHtmlIntoFrame(frame, url) {
-      // Cargar el HTML original directamente, sin reescribirlo, inyectar scripts,
-      // modificar etiquetas ni convertirlo en un Blob. Así el iframe ejecuta el
-      // mismo documento que se descarga y se abre fuera de la web.
-      let directUrl = String(url);
-      const githubMatch = directUrl.match(/^https:\/\/(?:raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)|github\.com\/([^/]+)\/([^/]+)\/raw\/(?:refs\/heads\/)?([^/]+)\/(.+))$/i);
-      if (githubMatch) {
-        const owner = githubMatch[1] || githubMatch[5];
-        const repo = githubMatch[2] || githubMatch[6];
-        const branch = githubMatch[3] || githubMatch[7];
-        const filePath = githubMatch[4] || githubMatch[8];
-        directUrl = 'https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filePath;
+      // Descarga el mismo HTML original que ofrece el botón "Download HTML" y
+      // lo ejecuta como documento HTML dentro del iframe. Solo se añade <base>
+      // para que sus recursos relativos sigan apuntando a la carpeta original.
+      const sourceUrl = String(url);
+      const candidates = [sourceUrl];
+      const rawMatch = sourceUrl.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/i);
+      if (rawMatch) {
+        const owner = rawMatch[1], repo = rawMatch[2], branch = rawMatch[3], filePath = rawMatch[4];
+        candidates.push('https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filePath);
+        candidates.push('https://fastly.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filePath);
       }
 
-      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation');
+      let html = null;
+      let lastError = null;
+      for (const candidate of [...new Set(candidates)]) {
+        try {
+          const response = await fetch(candidate, { mode: 'cors', cache: 'no-store' });
+          if (!response.ok) throw new Error('HTTP ' + response.status);
+          const content = await response.text();
+          if (!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(content)) {
+            throw new Error('El servidor no ha devuelto un documento HTML.');
+          }
+          html = content;
+          break;
+        } catch (error) {
+          lastError = error;
+        }
+      }
+      if (html === null) throw lastError || new Error('No se pudo descargar el HTML original.');
+
+      // Un Blob permite que el navegador interprete el contenido como text/html
+      // aunque GitHub Raw lo entregue como text/plain. No se reescriben scripts.
+      const baseUrl = new URL('.', sourceUrl).href;
+      const baseTag = '<base href="' + baseUrl.replace(/&/g, '&amp;').replace(/"/g, '&quot;') + '">';
+      if (/<head(?:\s[^>]*)?>/i.test(html)) {
+        if (/<base\b/i.test(html)) {
+          html = html.replace(/<base\b[^>]*>/i, baseTag);
+        } else {
+          html = html.replace(/<head(?:\s[^>]*)?>/i, function(head) { return head + baseTag; });
+        }
+      } else if (/<html(?:\s[^>]*)?>/i.test(html)) {
+        html = html.replace(/<html(?:\s[^>]*)?>/i, function(openingHtml) {
+          return openingHtml + '<head>' + baseTag + '</head>';
+        });
+      } else {
+        html = '<head>' + baseTag + '</head>' + html;
+      }
+
+      const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+      const blobUrl = URL.createObjectURL(blob);
+      if (frame.dataset.blobUrl) URL.revokeObjectURL(frame.dataset.blobUrl);
+      frame.setAttribute('sandbox', 'allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation');
       frame.dataset.loadingFailed = 'false';
-      frame.dataset.sourceUrl = directUrl;
+      frame.dataset.sourceUrl = sourceUrl;
+      frame.dataset.blobUrl = blobUrl;
       frame.removeAttribute('srcdoc');
-      frame.src = directUrl;
+      frame.src = blobUrl;
     }
 
     window.addEventListener('pagehide',function(){
