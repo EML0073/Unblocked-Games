@@ -241,6 +241,42 @@
       return '<script>' + code + '<\/script>';
     }
 
+    function removeEmptyExternalScripts(source) {
+      // Ignore script-like text inside real inline scripts. Only remove an actual
+      // empty external <script src=""> placeholder, which can stall window.onload.
+      const lower = source.toLowerCase();
+      const closingTag = '</' + 'script>';
+      let output = '';
+      let cursor = 0;
+      while (cursor < source.length) {
+        const open = lower.indexOf('<script', cursor);
+        if (open < 0) {
+          output += source.slice(cursor);
+          break;
+        }
+        output += source.slice(cursor, open);
+        const tagEnd = source.indexOf('>', open);
+        if (tagEnd < 0) {
+          output += source.slice(open);
+          break;
+        }
+        const tag = source.slice(open, tagEnd + 1);
+        const close = lower.indexOf(closingTag, tagEnd + 1);
+        if (close >= 0 && /\bsrc\s*=\s*(["'])\s*\1/i.test(tag) && source.slice(tagEnd + 1, close).trim() === '') {
+          cursor = close + 9;
+          continue;
+        }
+        if (close >= 0) {
+          output += source.slice(open, close + 9);
+          cursor = close + 9;
+        } else {
+          output += source.slice(open, tagEnd + 1);
+          cursor = tagEnd + 1;
+        }
+      }
+      return output;
+    }
+
     async function loadRawHtmlIntoFrame(frame, url) {
       // Cross-origin game documents need their real origin for relative assets,
       // localStorage, module imports and postMessage. Keep the sandbox, but grant
@@ -315,6 +351,8 @@
           } else {
             html = await response.text();
           }
+
+          html = removeEmptyExternalScripts(html);
 
           if (!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(html)) {
             throw new Error('El servidor no ha devuelto contenido HTML');
