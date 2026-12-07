@@ -238,7 +238,7 @@
           };
         }
       })(${JSON.stringify(String(gameId))}, ${JSON.stringify(initialStorage || {}).replace(/</g, '\\u003c')});`;
-      return '<script>' + code + '<\\/script>';
+      return '<script>' + code + '<\/script>';
     }
 
     async function loadRawHtmlIntoFrame(frame, url) {
