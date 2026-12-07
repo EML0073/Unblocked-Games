@@ -287,17 +287,35 @@
       // storage. Load these from jsDelivr directly; their HTML remains cross-origin
       // from this site, so allow-same-origin does not grant access to the parent.
       // Unity HTML known to be served as text/plain stays on the Blob path below.
-      const directMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|bus-sim\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html|clgtavc\.html)$/i);
+      const directMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|bus-sim\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html|clgtavc\.html|clRedBall4\.html|clredvsbluewar\.html)$/i);
       if (directMatch) {
         const owner = directMatch[1], repo = directMatch[2], branch = directMatch[3], filename = directMatch[4];
         // Always use the current catalog branch. The previous Brawl pin pointed
         // to an older HTML snapshot whose asset base referenced a stale repository.
         const directUrl = 'https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filename;
-        frame.setAttribute('sandbox', directGameSandbox);
-        frame.dataset.loadingFailed = 'false';
-        frame.dataset.sourceUrl = directUrl;
-        frame.src = directUrl;
-        return;
+        // Only navigate directly when the CDN will render the document as HTML.
+        // If it advertises text/plain or another MIME type, fall through to the
+        // validated Blob loader, which forces text/html and fixes source-as-text.
+        try {
+          const controller = new AbortController();
+          const timeout = setTimeout(function() { controller.abort(); }, 8000);
+          let mimeResponse;
+          try {
+            mimeResponse = await fetch(directUrl, { method: 'HEAD', mode: 'cors', cache: 'no-store', signal: controller.signal });
+          } finally {
+            clearTimeout(timeout);
+          }
+          const mime = mimeResponse && mimeResponse.headers && mimeResponse.headers.get('content-type') || '';
+          if (mimeResponse && mimeResponse.ok && /text\/html/i.test(mime)) {
+            frame.setAttribute('sandbox', directGameSandbox);
+            frame.dataset.loadingFailed = 'false';
+            frame.dataset.sourceUrl = directUrl;
+            frame.src = directUrl;
+            return;
+          }
+        } catch (error) {
+          console.info('Direct HTML MIME check unavailable; using normalized game loader:', error);
+        }
       }
 
       // For ordinary GitHub HTML games, fetch and validate the document before
