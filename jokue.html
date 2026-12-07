@@ -278,154 +278,24 @@
     }
 
     async function loadRawHtmlIntoFrame(frame, url) {
-      // Cross-origin game documents need their real origin for relative assets,
-      // localStorage, module imports and postMessage. Keep the sandbox, but grant
-      // same-origin only to direct external documents (never to fetched Blob HTML).
-      const restrictedGameSandbox = 'allow-scripts allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation';
-      const directGameSandbox = restrictedGameSandbox + ' allow-same-origin';
-      // Large split-file games need a real HTTP origin for fetch/XHR and browser
-      // storage. Load these from jsDelivr directly; their HTML remains cross-origin
-      // from this site, so allow-same-origin does not grant access to the parent.
-      // Unity HTML known to be served as text/plain stays on the Blob path below.
-      const directMatch = String(url).match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(forest-survival\.html|bus-sim\.html|clbrawlsimulator3d\.html|clforknsausage\.html|clscaryteacher3d\.html|clgtavc\.html|clRedBall4\.html|clredvsbluewar\.html)$/i);
-      if (directMatch) {
-        const owner = directMatch[1], repo = directMatch[2], branch = directMatch[3], filename = directMatch[4];
-        // Always use the current catalog branch. The previous Brawl pin pointed
-        // to an older HTML snapshot whose asset base referenced a stale repository.
-        const directUrl = 'https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filename;
-        // Only navigate directly when the CDN will render the document as HTML.
-        // If it advertises text/plain or another MIME type, fall through to the
-        // validated Blob loader, which forces text/html and fixes source-as-text.
-        try {
-          const controller = new AbortController();
-          const timeout = setTimeout(function() { controller.abort(); }, 8000);
-          let mimeResponse;
-          try {
-            mimeResponse = await fetch(directUrl, { method: 'HEAD', mode: 'cors', cache: 'no-store', signal: controller.signal });
-          } finally {
-            clearTimeout(timeout);
-          }
-          const mime = mimeResponse && mimeResponse.headers && mimeResponse.headers.get('content-type') || '';
-          if (mimeResponse && mimeResponse.ok && /text\/html/i.test(mime)) {
-            frame.setAttribute('sandbox', directGameSandbox);
-            frame.dataset.loadingFailed = 'false';
-            frame.dataset.sourceUrl = directUrl;
-            frame.src = directUrl;
-            return;
-          }
-        } catch (error) {
-          console.info('Direct HTML MIME check unavailable; using normalized game loader:', error);
-        }
+      // Cargar el HTML original directamente, sin reescribirlo, inyectar scripts,
+      // modificar etiquetas ni convertirlo en un Blob. Así el iframe ejecuta el
+      // mismo documento que se descarga y se abre fuera de la web.
+      let directUrl = String(url);
+      const githubMatch = directUrl.match(/^https:\/\/(?:raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)|github\.com\/([^/]+)\/([^/]+)\/raw\/(?:refs\/heads\/)?([^/]+)\/(.+))$/i);
+      if (githubMatch) {
+        const owner = githubMatch[1] || githubMatch[5];
+        const repo = githubMatch[2] || githubMatch[6];
+        const branch = githubMatch[3] || githubMatch[7];
+        const filePath = githubMatch[4] || githubMatch[8];
+        directUrl = 'https://cdn.jsdelivr.net/gh/' + owner + '/' + repo + '@' + branch + '/' + filePath;
       }
 
-      // For ordinary GitHub HTML games, fetch and validate the document before
-      // placing it in the frame. Some CDNs serve .html with text/plain, which
-      // makes an iframe display the source code instead of rendering the game.
-      // The Blob path below forces text/html and preserves relative asset paths
-      // through a resolved <base>. Keep only the Unity exception above on a
-      // direct URL because those builds require a real HTTP origin.
-
-      // Convertir el HTML descargado en un documento real para el iframe.
-      function sourceCandidates(source) {
-        const cdn = source.match(/^https:\/\/(?:cdn|fastly|gcore)\.jsdelivr\.net\/gh\/([^/]+)\/([^@/]+)@([^/]+)\/(.+)$/);
-        const githubRaw = source.match(/^https:\/\/github\.com\/([^/]+)\/([^/]+)\/raw\/(?:refs\/heads\/)?([^/]+)\/(.+)$/);
-        const raw = source.match(/^https:\/\/raw\.githubusercontent\.com\/([^/]+)\/([^/]+)\/(?:refs\/heads\/)?([^/]+)\/(.+)$/);
-        const gist = source.match(/^https:\/\/gist\.githubusercontent\.com\/[^/]+\/([a-f0-9]+)\/raw\/[^/]+\/([^/?#]+)$/i);
-        if (gist) return ['https://api.github.com/gists/' + gist[1], source];
-        if (cdn) {
-          const owner=cdn[1], repo=cdn[2], branch=cdn[3], file=cdn[4];
-          const rawUrl='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+file;
-          return [source,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,rawUrl];
-        }
-        if (githubRaw || raw) {
-          const match = githubRaw || raw;
-          const owner=match[1], repo=match[2], branch=match[3], file=match[4];
-          const canonicalRaw='https://raw.githubusercontent.com/'+owner+'/'+repo+'/'+branch+'/'+file;
-          return ['https://cdn.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://fastly.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,'https://gcore.jsdelivr.net/gh/'+owner+'/'+repo+'@'+branch+'/'+file,canonicalRaw];
-        }
-        return [source];
-      }
-
-      let lastError = null;
-      for (const candidate of [...new Set(sourceCandidates(String(url)))]) {
-        const controller = new AbortController();
-        const timeout = setTimeout(function() { controller.abort(); }, 45000);
-        try {
-          const response = await fetch(candidate, { mode: 'cors', cache: 'no-store', signal: controller.signal });
-          if (!response.ok) throw new Error('HTTP ' + response.status);
-
-          let html;
-          let baseUrl = candidate;
-          if (/^https:\/\/api\.github\.com\/gists\//i.test(candidate)) {
-            const gistData = await response.json();
-            const sourcePath = new URL(String(url)).pathname;
-            const fileName = decodeURIComponent(sourcePath.split('/').pop());
-            const gistFile = gistData.files && (gistData.files[fileName] || Object.values(gistData.files).find(function(file) { return file.filename === fileName; }));
-            if (!gistFile || gistFile.truncated || typeof gistFile.content !== 'string') {
-              throw new Error('La API de GitHub no ha devuelto el HTML completo del Gist');
-            }
-            html = gistFile.content;
-            baseUrl = gistFile.raw_url || String(url);
-          } else {
-            html = await response.text();
-          }
-
-          html = removeEmptyExternalScripts(html);
-
-          if (!/<\s*!doctype\s+html|<\s*html[\s>]|<\s*(script|canvas|body|head)[\s>]/i.test(html)) {
-            throw new Error('El servidor no ha devuelto contenido HTML');
-          }
-
-          let documentHtml = html;
-          const baseDirectory = new URL('.', baseUrl).href;
-          const defaultBaseTag = '<base href="' + baseDirectory.replace(/"/g, '&quot;') + '">';
-          const bootstrap = makeGameCompatibilityScript(String(game.id), readGameStorageSeed());
-
-          // Do not match <head>/<base> strings inside inline JavaScript. Some
-          // games write their entire HTML document from a script; the old regex
-          // inserted markup into that string and broke the script before startup.
-          const headMatch = /<head(?:\s[^>]*)?>/i.exec(documentHtml);
-          const firstScriptMatch = /<script\b/i.exec(documentHtml);
-          const hasRealHead = !!headMatch && (!firstScriptMatch || headMatch.index < firstScriptMatch.index);
-
-          if (hasRealHead) {
-            let baseTag = defaultBaseTag;
-            const headStart = headMatch.index + headMatch[0].length;
-            const headEnd = documentHtml.toLowerCase().indexOf('</head>', headStart);
-            const actualHead = documentHtml.slice(headStart, headEnd >= 0 ? headEnd : documentHtml.length);
-            const existingBase = /<base\b[^>]*>/i.exec(actualHead);
-            if (existingBase) {
-              const hrefMatch = existingBase[0].match(/\bhref\s*=\s*(["'])(.*?)\1/i);
-              if (hrefMatch) {
-                const resolvedHref = new URL(hrefMatch[2], baseDirectory).href;
-                baseTag = existingBase[0].replace(hrefMatch[0], 'href="' + resolvedHref.replace(/"/g, '&quot;') + '"');
-              }
-              const removeAt = headStart + existingBase.index;
-              documentHtml = documentHtml.slice(0, removeAt) + documentHtml.slice(removeAt + existingBase[0].length);
-            }
-            const refreshedHead = /<head(?:\s[^>]*)?>/i.exec(documentHtml);
-            const insertAt = refreshedHead.index + refreshedHead[0].length;
-            documentHtml = documentHtml.slice(0, insertAt) + baseTag + bootstrap + documentHtml.slice(insertAt);
-          } else {
-            // Invalid/pre-head script wrappers are normalized so the compatibility
-            // bootstrap and base URL exist before any game code executes.
-            documentHtml = '<!doctype html><html><head>' + defaultBaseTag + bootstrap + '</head><body>' + documentHtml + '</body></html>';
-          }
-
-          const blob = new Blob([documentHtml], { type: 'text/html;charset=utf-8' });
-          const blobUrl = URL.createObjectURL(blob);
-          frame.setAttribute('sandbox', restrictedGameSandbox);
-          frame.dataset.loadingFailed = 'false';
-          frame.src = blobUrl;
-          frame.dataset.blobUrl = blobUrl;
-          return;
-        } catch (error) {
-          lastError = error;
-        } finally {
-          clearTimeout(timeout);
-        }
-      }
-      throw lastError || new Error('No se pudo descargar el HTML del juego');
+      frame.setAttribute('sandbox', 'allow-scripts allow-same-origin allow-pointer-lock allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads allow-modals allow-presentation allow-storage-access-by-user-activation');
+      frame.dataset.loadingFailed = 'false';
+      frame.dataset.sourceUrl = directUrl;
+      frame.removeAttribute('srcdoc');
+      frame.src = directUrl;
     }
 
     window.addEventListener('pagehide',function(){
