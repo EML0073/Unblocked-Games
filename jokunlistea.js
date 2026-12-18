@@ -3151,6 +3151,7 @@ const gamesList = [
     "addedAt": "2026-12-18",
     "image": "https://yt3.googleusercontent.com/OiQSgBnd7dqh8GVHJST1wHGlilGMz2BwrODb9hWudMixMro_H-jB3lk0d_6GsN1StAj22-TR3g=s900-c-k-c0x00ffffff-no-rj",
     "webUrl": "https://www.netflix.com/"
+  }
 ];
 
 window.gamesList = gamesList;
