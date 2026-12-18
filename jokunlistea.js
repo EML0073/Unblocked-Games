@@ -3143,7 +3143,14 @@ const gamesList = [
     "addedAt": "2026-12-06",
     "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTKWG9QVbFOpYJZQiz2VaftLQQvxRnadrRY7EQG9aRGuImeiDAXLsTjnQx2&s=10",
     "webUrl": "https://librecorsa.org/"
-  }
+  },
+  {
+      "id": 392,
+    "row": "Other Apps & Services",
+    "title": "Netflix",
+    "addedAt": "2026-12-18",
+    "image": "https://yt3.googleusercontent.com/OiQSgBnd7dqh8GVHJST1wHGlilGMz2BwrODb9hWudMixMro_H-jB3lk0d_6GsN1StAj22-TR3g=s900-c-k-c0x00ffffff-no-rj",
+    "webUrl": "https://www.netflix.com/"
 ];
 
 window.gamesList = gamesList;
